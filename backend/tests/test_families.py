@@ -274,3 +274,24 @@ def test_empty_lookup_is_never_confirmed() -> None:
     assert not fam.candidates(ctx, b), "the whole pool was tried"
     assert state.status == "open"
     assert "not confirmed" in state.note
+
+
+def test_numeric_families_survive_an_accepted_missing_field() -> None:
+    """Regression (OpenFisca): a target that *accepts* a request without a numeric field
+    (it applies a default) crashed the range families with
+    ``TypeError: not a JSON value: _Missing`` while they classified accepted values."""
+    ctx = DiscoveryContext(EP)
+    ok = {"result": 1}
+    ctx.add("o0", 0, ctx.baseline, 200, ok)
+    ctx.add("o1", 1, Delta.of(a=MISSING).apply(ctx.baseline), 200, ok)  # accepted: default
+    ctx.add("o2", 2, Delta.of(a=50).apply(ctx.baseline), 200, ok)
+    ctx.add("o3", 3, Delta.of(a=1000).apply(ctx.baseline), 422, err("range", "a"))
+    for family in ("range_min", "range_max", "type"):
+        b = behavior(family, "a")
+        fam = FAMILIES[family]
+        state = BehaviorState(b, fam)
+        absorb(state, PROVIDER.propose_hypotheses(fam.summarize(ctx, b)).accepted, "r", "d")
+        check(state, ctx)
+        confirmation(state, ctx, fam.candidates(ctx, b))
+    hi = _range_state(ctx, "range_max")
+    assert hi.survivors(), "the accepted missing field must not refute every max bound"

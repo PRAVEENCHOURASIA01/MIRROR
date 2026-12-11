@@ -1,0 +1,20 @@
+{
+  "target": "openfisca",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/person",
+      "request_fields": [
+        {"name": "salary", "nominal_type": "number"},
+        {"name": "age", "nominal_type": "number"},
+        {"name": "pension", "nominal_type": "number"}
+      ],
+      "response_fields": [
+        {"name": "income_tax", "nominal_type": "number"},
+        {"name": "social_security_contribution", "nominal_type": "number"},
+        {"name": "basic_income", "nominal_type": "number"}
+      ],
+      "seed_examples": [{"salary": 2500, "age": 40, "pension": 0}]
+    }
+  ]
+}

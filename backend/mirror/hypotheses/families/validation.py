@@ -39,6 +39,16 @@ from mirror.rules.kinds import NUMERIC_KINDS
 
 _MISSING_JSON = {"$missing": True}
 # Kinds that no later per-field check (range: numbers, lookup: strings) can reject.
+
+
+def _kind(value: object) -> JsonKind | None:
+    """JSON kind of a request value; None when the field was left out (MISSING).
+
+    A request without the field has no kind. Callers that classified it directly
+    crashed as soon as a target *accepted* a missing field (OpenFisca applies defaults)."""
+    return None if value is MISSING else classify(value)
+
+
 _TYPE_ONLY_KINDS = frozenset({JsonKind.BOOL, JsonKind.ARRAY, JsonKind.OBJECT})
 
 
@@ -173,7 +183,7 @@ class TypeFamily(_SingleField):
         return int(
             any(
                 o.abstract == reject(sig)
-                and classify(o.delta.value(behavior.field)) in _TYPE_ONLY_KINDS
+                and _kind(o.delta.value(behavior.field)) in _TYPE_ONLY_KINDS
                 for o in self.evidence(ctx, behavior)
             )
         )
@@ -225,10 +235,13 @@ class RangeFamily(_SingleField):
 
     @staticmethod
     def _accepted_kinds(ctx: DiscoveryContext, field: str) -> set[JsonKind]:
-        kinds = {classify(o.delta.value(field)) for o in ctx.single(field) if o.abstract == ACCEPT}
-        base = ctx.field_value(field)
-        if base is not MISSING:
-            kinds.add(classify(base))
+        kinds = {
+            k
+            for o in ctx.single(field)
+            if o.abstract == ACCEPT and (k := _kind(o.delta.value(field))) is not None
+        }
+        if (base := _kind(ctx.field_value(field))) is not None:
+            kinds.add(base)
         return kinds
 
     def _range_values(self, ctx: DiscoveryContext, field: str) -> list[tuple[ObsView, Decimal]]:
@@ -238,7 +251,7 @@ class RangeFamily(_SingleField):
         out = []
         for obs in ctx.single(field):
             v = self._numeric(obs, field)
-            if v is not None and classify(obs.delta.value(field)) in kinds:
+            if v is not None and _kind(obs.delta.value(field)) in kinds:
                 out.append((obs, v))
         return out
 
@@ -316,15 +329,14 @@ class RangeFamily(_SingleField):
         fractional = [
             o
             for o in ctx.single(field)
-            if o.delta.value(field) is not MISSING
-            and classify(o.delta.value(field)) is JsonKind.FRACTIONAL_DECIMAL
+            if _kind(o.delta.value(field)) is JsonKind.FRACTIONAL_DECIMAL
         ]
         integral_ok = (
             any(
-                o.abstract == ACCEPT and classify(o.delta.value(field)) is JsonKind.INTEGER
+                o.abstract == ACCEPT and _kind(o.delta.value(field)) is JsonKind.INTEGER
                 for o in ctx.single(field)
             )
-            or classify(ctx.field_value(field)) is JsonKind.INTEGER
+            or _kind(ctx.field_value(field)) is JsonKind.INTEGER
         )
         if fractional and all(o.abstract != ACCEPT for o in fractional) and integral_ok:
             return Decimal(1)

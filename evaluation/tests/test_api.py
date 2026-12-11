@@ -201,7 +201,7 @@ def test_only_local_targets_are_allowed(tmp_path: Path) -> None:
         {"name": "x", "base_url": "https://api.example.com", "surface": "s.json"}]}))  # fmt: skip
     with pytest.raises(ConfigError, match="only local targets"):
         load_targets(cfg)
-    assert set(load_targets(REPO / "config" / "targets.json")) == {"calculator", "pricing"}
+    assert {"calculator", "pricing"} <= set(load_targets(REPO / "config" / "targets.json"))
 
 
 def test_runs_left_running_by_a_restart_are_interrupted(tmp_path: Path) -> None:
