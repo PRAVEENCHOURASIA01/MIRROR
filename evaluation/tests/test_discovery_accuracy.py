@@ -1,6 +1,7 @@
-"""End-to-end validation-rule discovery vs ground truth on real target processes.
+"""End-to-end discovery (validation and computation rules) vs ground truth on real
+target processes.
 
-Slow (~40 s per target): run with ``make test-slow``. The multi-seed numbers come from
+Slow (~10-30 s per target): run with ``make test-slow``. The multi-seed numbers come from
 ``python -m evaluation.run_discovery`` and are written to evaluation/results/.
 """
 

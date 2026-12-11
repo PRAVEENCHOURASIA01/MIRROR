@@ -1,0 +1,3183 @@
+{
+ "meta": {
+  "code_fingerprint": "adff3310aa89",
+  "budget": 500,
+  "seeds": "0-9"
+ },
+ "runs": [
+  {
+   "target": "calculator",
+   "seed": 0,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 213,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 7.74,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-1000.00')), expected ('range', Decimal('-1000'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000.00')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-1000.00')), expected ('range', Decimal('-1000'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000.00')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'max', 'div', 'add', 'mul'}, False), expected ({'div', 'add', 'mul', 'max', 'sub'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "not_started",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['a', 'op', 'b'], expected ['a', 'op', 'b']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=max",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 1,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 286,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 22.04,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-10000.00')), expected ('range', Decimal('-10000'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-10000.00')), expected ('range', Decimal('-10000'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'min', 'div', 'add', 'mul'}, False), expected ({'min', 'div', 'add', 'mul', 'sub'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "not_started",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['a', 'b', 'op'], expected ['a', 'b', 'op']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 392 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=min",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 2,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 206,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 8.02,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('0.00')), expected ('range', Decimal('0'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('999999.999999999')), expected ('range', Decimal('999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('0.00')), expected ('range', Decimal('0'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('999999.999999999')), expected ('range', Decimal('999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'min', 'div', 'mod', 'add', 'mul'}, False), expected ({'min', 'div', 'add', 'mul', 'sub', 'mod'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "not_started",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['a', 'op', 'b'], expected ['a', 'op', 'b']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=min",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mod",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 3,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 240,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 11.53,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-99999.999999999')), expected ('range', Decimal('-99999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('100000.00')), expected ('range', Decimal('100000'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-99999.999999999')), expected ('range', Decimal('-99999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('100000.00')), expected ('range', Decimal('100000'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'min', 'div', 'add', 'mul'}, False), expected ({'min', 'div', 'add', 'mul', 'sub'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('sub', False), expected ('sub', False)"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['op', 'b', 'a'], expected ['op', 'b', 'a']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=min",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 4,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 241,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 10.27,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-100000.00')), expected ('range', Decimal('-100000'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('99999.999999999')), expected ('range', Decimal('99999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-100000.00')), expected ('range', Decimal('-100000'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('99999.999999999')), expected ('range', Decimal('99999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'min', 'max', 'div', 'add', 'mul'}, False), expected ({'min', 'div', 'add', 'mul', 'max', 'sub'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "not_started",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['a', 'op', 'b'], expected ['a', 'op', 'b']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=max",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=min",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 5,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 257,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 12.74,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-999999.999999999')), expected ('range', Decimal('-999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('999999.999999999')), expected ('range', Decimal('999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-999999.999999999')), expected ('range', Decimal('-999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('999999.999999999')), expected ('range', Decimal('999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'div', 'mod', 'add', 'mul'}, False), expected ({'div', 'add', 'mul', 'sub', 'mod'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "not_started",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['a', 'b', 'op'], expected ['a', 'b', 'op']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mod",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 6,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 231,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 12.54,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('0.00')), expected ('range', Decimal('0'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('0.00')), expected ('range', Decimal('0'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'max', 'div', 'add', 'mul'}, False), expected ({'div', 'add', 'mul', 'max', 'sub'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('div', False), expected ('div', False)"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['a', 'op', 'b'], expected ['a', 'op', 'b']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 392 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=max",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 7,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 310,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 55.01,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-999.999999999')), expected ('range', Decimal('-999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000.00')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-999.999999999')), expected ('range', Decimal('-999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000.00')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'max', 'div', 'mod', 'add', 'mul'}, False), expected ({'div', 'add', 'mul', 'max', 'sub', 'mod'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('add', False), expected ('add', False)"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['op', 'a', 'b'], expected ['op', 'a', 'b']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 389 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=max",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mod",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 8,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 251,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 12.14,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-999999.999999999')), expected ('range', Decimal('-999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000000.00')), expected ('range', Decimal('1000000'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}, expected {'numeric_string', 'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('-999999.999999999')), expected ('range', Decimal('-999999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000000.00')), expected ('range', Decimal('1000000'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'div', 'mod', 'add', 'mul'}, False), expected ({'div', 'add', 'mul', 'sub', 'mod'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "not_started",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['b', 'a', 'op'], expected ['b', 'a', 'op']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mod",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "calculator",
+   "seed": 9,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 283,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 37.65,
+   "verdicts": [
+    {
+     "key": "POST /calculate::required::a",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::a",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::a",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('0.00')), expected ('range', Decimal('0'))"
+    },
+    {
+     "key": "POST /calculate::range_max::a",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('99999.999999999')), expected ('range', Decimal('99999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::b",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::b",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /calculate::range_min::b",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('0.00')), expected ('range', Decimal('0'))"
+    },
+    {
+     "key": "POST /calculate::range_max::b",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('99999.999999999')), expected ('range', Decimal('99999.999999999'))"
+    },
+    {
+     "key": "POST /calculate::required::op",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /calculate::type::op",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string'}, expected {'numeric_string', 'string'}"
+    },
+    {
+     "key": "POST /calculate::lookup::op",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'sub', 'max', 'div', 'mod', 'add', 'mul'}, False), expected ({'div', 'add', 'mul', 'max', 'sub', 'mod'}, False)"
+    },
+    {
+     "key": "POST /calculate::default::op",
+     "family": "default",
+     "verdict": "correct",
+     "status": "not_started",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /calculate::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['b', 'op', 'a'], expected ['b', 'op', 'a']"
+    },
+    {
+     "key": "POST /calculate::output::op",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 379 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=add",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=div",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=max",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mod",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=mul",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /calculate::formula::result@op=sub",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 0,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 308,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 32.81,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000.00')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver'}, False), expected ({'standard', 'silver'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('silver', True), expected ('silver', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "inferred",
+     "detail": "got none, expected none"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['coupon', 'quantity', 'base_price', 'customer_tier'], expected ['coupon', 'quantity', 'base_price', 'customer_tier']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 341 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 341 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 341 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 341 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::S41fc9a27",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 1,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 308,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 33.08,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver', 'gold'}, False), expected ({'standard', 'silver', 'gold'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('standard', True), expected ('standard', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "inferred",
+     "detail": "got none, expected none"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['quantity', 'coupon', 'base_price', 'customer_tier'], expected ['quantity', 'coupon', 'base_price', 'customer_tier']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 331 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 331 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 331 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 331 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::Sc19f2e50",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 2,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 277,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 28.78,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('100000.00')), expected ('range', Decimal('100000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('100')), expected ('range', Decimal('100'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver'}, False), expected ({'standard', 'silver'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('silver', True), expected ('silver', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "inferred",
+     "detail": "got none, expected none"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['coupon', 'customer_tier', 'base_price', 'quantity'], expected ['coupon', 'customer_tier', 'base_price', 'quantity']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 351 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 351 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 351 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 351 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::S41fc9a27",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 3,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 314,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 31.53,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'platinum', 'gold', 'silver'}, False), expected ({'standard', 'platinum', 'silver', 'gold'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('standard', True), expected ('standard', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "inferred",
+     "detail": "got none, expected none"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['customer_tier', 'base_price', 'quantity', 'coupon'], expected ['customer_tier', 'base_price', 'quantity', 'coupon']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 4,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 304,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 10.71,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('100000.00')), expected ('range', Decimal('100000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver'}, False), expected ({'standard', 'silver'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('silver', True), expected ('silver', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "expected_gap",
+     "status": "inferred",
+     "detail": "coupon codes are pattern-shaped; not in the generic vocabulary"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['quantity', 'customer_tier', 'coupon', 'base_price'], expected ['quantity', 'customer_tier', 'coupon', 'base_price']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 5,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 339,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 15.53,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'platinum', 'gold', 'silver'}, False), expected ({'standard', 'platinum', 'silver', 'gold'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('standard', True), expected ('standard', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "expected_gap",
+     "status": "inferred",
+     "detail": "coupon codes are pattern-shaped; not in the generic vocabulary"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['base_price', 'quantity', 'coupon', 'customer_tier'], expected ['base_price', 'quantity', 'coupon', 'customer_tier']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 334 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 334 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 334 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 334 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::Sc19f2e50",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 6,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 321,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 13.19,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver', 'gold'}, False), expected ({'standard', 'silver', 'gold'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('silver', True), expected ('silver', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "expected_gap",
+     "status": "inferred",
+     "detail": "coupon codes are pattern-shaped; not in the generic vocabulary"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['quantity', 'coupon', 'base_price', 'customer_tier'], expected ['quantity', 'coupon', 'base_price', 'customer_tier']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::S41fc9a27",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 7,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 316,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 14.04,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver', 'gold'}, False), expected ({'standard', 'silver', 'gold'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('standard', True), expected ('standard', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "expected_gap",
+     "status": "inferred",
+     "detail": "coupon codes are pattern-shaped; not in the generic vocabulary"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['coupon', 'base_price', 'quantity', 'customer_tier'], expected ['coupon', 'base_price', 'quantity', 'customer_tier']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 353 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 353 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 353 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 353 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::S41fc9a27",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 8,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 289,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 31.21,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1000')), expected ('range', Decimal('1000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver'}, False), expected ({'standard', 'silver'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('silver', True), expected ('silver', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "inferred",
+     "detail": "got none, expected none"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['coupon', 'base_price', 'quantity', 'customer_tier'], expected ['coupon', 'base_price', 'quantity', 'customer_tier']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 344 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::Sc19f2e50",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  },
+  {
+   "target": "pricing",
+   "seed": 9,
+   "scorer": "info_gain",
+   "budget": 500,
+   "experiments": 305,
+   "stop_reason": "no experiment scores above epsilon",
+   "wall_clock_s": 32.36,
+   "verdicts": [
+    {
+     "key": "POST /quote::required::base_price",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::base_price",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer', 'fractional_decimal'}, expected {'integral_decimal', 'integer', 'fractional_decimal'}"
+    },
+    {
+     "key": "POST /quote::range_min::base_price",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1E-9')), expected ('range', Decimal('1E-9'))"
+    },
+    {
+     "key": "POST /quote::range_max::base_price",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000.00')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::quantity",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got True, expected True"
+    },
+    {
+     "key": "POST /quote::type::quantity",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'integral_decimal', 'integer'}, expected {'integral_decimal', 'integer'}"
+    },
+    {
+     "key": "POST /quote::range_min::quantity",
+     "family": "range_min",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('1')), expected ('range', Decimal('1'))"
+    },
+    {
+     "key": "POST /quote::range_max::quantity",
+     "family": "range_max",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('range', Decimal('10000')), expected ('range', Decimal('10000'))"
+    },
+    {
+     "key": "POST /quote::required::customer_tier",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::customer_tier",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::customer_tier",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ({'standard', 'silver', 'gold'}, False), expected ({'standard', 'silver', 'gold'}, False)"
+    },
+    {
+     "key": "POST /quote::default::customer_tier",
+     "family": "default",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ('silver', True), expected ('silver', True)"
+    },
+    {
+     "key": "POST /quote::required::coupon",
+     "family": "required",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got False, expected False"
+    },
+    {
+     "key": "POST /quote::type::coupon",
+     "family": "type",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got {'string', 'numeric_string', 'null'}, expected {'numeric_string', 'string', 'null'}"
+    },
+    {
+     "key": "POST /quote::lookup::coupon",
+     "family": "lookup",
+     "verdict": "correct",
+     "status": "inferred",
+     "detail": "got none, expected none"
+    },
+    {
+     "key": "POST /quote::default::coupon",
+     "family": "default",
+     "verdict": "correct",
+     "status": "unresolved",
+     "detail": "got None"
+    },
+    {
+     "key": "POST /quote::precedence::*",
+     "family": "precedence",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "got ['customer_tier', 'quantity', 'base_price', 'coupon'], expected ['customer_tier', 'quantity', 'base_price', 'coupon']"
+    },
+    {
+     "key": "POST /quote::output::customer_tier",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 338 sampled requests"
+    },
+    {
+     "key": "POST /quote::output::applied_coupon",
+     "family": "output",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 338 sampled requests"
+    },
+    {
+     "key": "POST /quote::formula::subtotal",
+     "family": "formula",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 338 sampled requests"
+    },
+    {
+     "key": "POST /quote::factor::final_price",
+     "family": "factor",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 338 sampled requests"
+    },
+    {
+     "key": "coupon effects",
+     "family": "factor",
+     "verdict": "expected_gap",
+     "status": "absent",
+     "detail": "coupon codes are pattern-shaped; their effect is never observed"
+    },
+    {
+     "key": "POST /quote::threshold::Sc19f2e50",
+     "family": "threshold",
+     "verdict": "correct",
+     "status": "confirmed",
+     "detail": "agrees on 400 sampled requests"
+    }
+   ]
+  }
+ ]
+}

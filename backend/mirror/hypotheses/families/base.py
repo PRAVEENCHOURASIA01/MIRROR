@@ -49,6 +49,10 @@ class Candidate:
     delta: Delta
     priority: int  # lower = tried first on ties
     reason: str
+    # A measurement probe: it pins down a continuous parameter (a factor, a breakpoint)
+    # that no finite hypothesis set enumerates yet, so it can't be scored by information
+    # gain. It is scored at this fixed value instead (see docs/experiment_selection.md).
+    fixed_score: float | None = None
 
 
 @dataclass(frozen=True)
@@ -113,8 +117,19 @@ def complexity_of(rule_json: JSON) -> int:
 
 
 def error_of(rule: Any) -> ErrorTemplate | None:
+    """The error a rule claims: its own, or the first error branch of a program."""
     if rule.kind == "lookup":
         return rule.unknown  # type: ignore[no-any-return]
+    if rule.kind == "all":
+        for member in rule.rules:
+            if (found := error_of(member)) is not None:
+                return found
+        return None
+    if rule.kind == "threshold":
+        for branch in (rule.then, rule.otherwise):
+            if branch.kind == "error":
+                return branch.error  # type: ignore[no-any-return]
+        return None
     return getattr(rule, "error", None)
 
 

@@ -17,7 +17,9 @@ from mirror.experiment.scoring import Scored, Scorer
 from mirror.hypotheses.context import DiscoveryContext, ObsView
 from mirror.hypotheses.core import ACCEPT, Delta, Verdict, match
 from mirror.hypotheses.families.base import Candidate, Family, Hyp
+from mirror.hypotheses.families.computation import output_of
 from mirror.hypotheses.families.relational import PrecedenceFamily
+from mirror.hypotheses.knowledge import COMPUTATION, update_knowledge
 from mirror.hypotheses.lifecycle import (
     BehaviorState,
     absorb,
@@ -103,8 +105,53 @@ class Discovery:
                 exp_seq = len(self.ctx.observations) + 1
                 self.ctx.add(obs.id, exp_seq, body, obs.status, obs.body)
 
+    def _grow(self) -> None:
+        """Create the computation behaviors the observations show exist (deterministic:
+        a resumed run grows the same ones). See ``mirror.behaviors.model``."""
+        ep = self.endpoint.endpoint_id
+        base = self.ctx.baseline_obs
+        assert base is not None
+        for r in self.endpoint.response_fields:
+            if r.nominal_type != "number":
+                continue
+            dispatch = list(self.ctx.dispatch.get(r.name, ()))
+            for f in self.endpoint.request_fields:
+                if f.name in dispatch or f.name not in self.ctx.tables:
+                    continue
+                if any(
+                    o.abstract == ACCEPT and output_of(o, r.name) != output_of(base, r.name)
+                    for o in self.ctx.single(f.name)
+                ):
+                    dispatch.append(f.name)
+            self.ctx.dispatch[r.name] = tuple(dispatch)
+            formulas: list[Behavior] = []
+            if not dispatch:
+                formulas = [Behavior(ep, "formula", r.name)]
+            elif len(dispatch) == 1:
+                d = dispatch[0]
+                formulas = [Behavior(ep, "formula", r.name, ((d, v),)) for v in self.ctx.tables[d]]
+            for b in formulas:
+                self._add_behavior(b)
+            states = [self.states[b.key] for b in formulas]
+            if len(dispatch) > 1 or any(s.status == "unresolved" for s in states):
+                self._add_behavior(Behavior(ep, "factor", r.name))
+        computing = [s for s in self.states.values() if s.behavior.family in ("formula", "factor")]
+        if computing and all(s.status != "open" for s in computing):
+            claimed = {
+                h.sig for s in computing if s.status == "confirmed" for h in s.survivors() if h.sig
+            }
+            for sig in sorted(self.ctx.signatures):
+                if sig not in self.ctx.validation_sigs and sig not in claimed:
+                    self._add_behavior(Behavior(ep, "threshold", sig))
+
+    def _add_behavior(self, behavior: Behavior) -> None:
+        if behavior.key not in self.states:
+            self.states[behavior.key] = BehaviorState(behavior, self.families[behavior.family])
+
     def _active(self, state: BehaviorState) -> bool:
         b = state.behavior
+        if b.family in COMPUTATION:
+            return True  # _round only reaches them once validation has nothing to run
         # "unresolved" is not terminal: new evidence (e.g. newly accepted values) can make
         # the provider propose hypotheses it couldn't before, so it keeps being refreshed.
         for gate in _GATES.get(b.family, ()):
@@ -155,18 +202,30 @@ class Discovery:
     def _round(self) -> Scored | None:
         candidates: dict[str, list[Candidate]] = {}
         open_states: list[BehaviorState] = []
-        for state in self.states.values():
-            if state.behavior.family == "precedence" or not self._active(state):
-                continue
-            self._refresh(state)
-            cands = state.family.candidates(self.ctx, state.behavior)
-            candidates[state.behavior.key] = cands
-            confirmation(state, self.ctx, cands)
-            if state.status == "open":
-                open_states.append(state)
-        best = self.scorer.best(open_states, self.ctx, candidates)
-        if best is not None and best.score > self.config.epsilon:
-            return best
+        # Phase 1: validation. Phase 2 (computation) starts only when no validation
+        # experiment is worth running: computation probes must stay inside what is known
+        # to be accepted, and their predictions run behind the confirmed defaults.
+        for phase in ("validation", "computation"):
+            if phase == "computation":
+                update_knowledge(self.ctx, self.states)
+                self._grow()
+            for state in list(self.states.values()):
+                b = state.behavior
+                if b.family == "precedence" or (b.family in COMPUTATION) != (
+                    phase == "computation"
+                ):
+                    continue
+                if not self._active(state):
+                    continue
+                self._refresh(state)
+                cands = state.family.candidates(self.ctx, b)
+                candidates[b.key] = cands
+                confirmation(state, self.ctx, cands)
+                if state.status == "open":
+                    open_states.append(state)
+            best = self.scorer.best(open_states, self.ctx, candidates)
+            if best is not None and best.score > self.config.epsilon:
+                return best
         # Everything else is settled or stalled: precedence gets its turn.
         prec_state = self.states[f"{self.endpoint.endpoint_id}::precedence::*"]
         family = prec_state.family
@@ -175,6 +234,7 @@ class Discovery:
         if set(witnesses) != set(family.witnesses):
             family.set_witnesses(witnesses)
             prec_state.hyps.clear()
+            prec_state.touch()
             self._evidence_seen.pop(prec_state.behavior.key, None)
         if len(witnesses) < 2:
             prec_state.status, prec_state.note = (

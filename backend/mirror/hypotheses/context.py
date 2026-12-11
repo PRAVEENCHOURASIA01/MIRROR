@@ -52,6 +52,18 @@ class DiscoveryContext:
         self._raw_sent: dict[str, set[str]] = {}
         # Bumped whenever an earlier observation's abstract outcome is revised.
         self.epoch = 0
+        # What validation discovery has *confirmed*, for the computation families
+        # (filled in by ``mirror.hypotheses.knowledge.update_knowledge``).
+        self.states: dict[str, Any] = {}
+        self.defaults: dict[str, tuple[Any, bool]] = {}  # field -> (value, applies_to_null)
+        self.background: tuple[Any, ...] = ()  # confirmed Default/type rules, run first
+        self.background_version = 0
+        self.validation_sigs: frozenset[str] = frozenset()
+        self.integer_fields: frozenset[str] = frozenset()
+        self.bounds: dict[str, tuple[Any, ...]] = {}  # field -> confirmed NumericRange rules
+        self.tables: dict[str, tuple[str, ...]] = {}  # field -> accepted lookup values
+        self.dispatch: dict[str, tuple[str, ...]] = {}  # response key -> dispatch fields
+        self.programs: dict[str, Any] = {}  # response key -> confirmed computation rule
 
     # --------------------------------------------------------------------- ingest
 
@@ -183,6 +195,30 @@ class DiscoveryContext:
         for obs in self.observations:
             walk(obs.body)
         return list(seen)
+
+    def in_bounds(self, field: str, value: Any) -> bool:
+        """``value`` passes every confirmed range rule of ``field``."""
+        from decimal import Decimal
+
+        v = Decimal(value)
+        for rule in self.bounds.get(field, ()):
+            lo, hi = rule.min, rule.max
+            if lo is not None and (v < lo or (v == lo and not rule.min_inclusive)):
+                return False
+            if hi is not None and (v > hi or (v == hi and not rule.max_inclusive)):
+                return False
+        return True
+
+    def accepted_box(self, field: str) -> tuple[Any, Any]:
+        """The smallest and largest value of ``field`` seen accepted (baseline included)."""
+        from decimal import Decimal
+
+        values = [Decimal(self.baseline[field])] if field in self.baseline else []
+        for o in self.single(field):
+            v = o.delta.value(field)
+            if o.abstract == ACCEPT and not isinstance(v, bool) and isinstance(v, int | Decimal):
+                values.append(Decimal(v))
+        return min(values), max(values)
 
     def field_value(self, field: str) -> Any:
         return self.baseline.get(field, MISSING)

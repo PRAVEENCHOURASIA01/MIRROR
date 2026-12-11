@@ -7,11 +7,14 @@ Code: `backend/mirror/experiment/scoring.py`, `backend/mirror/experiment/generat
 MIRROR investigates one **behavior** at a time, such as "what lower bound does `quantity` have?". Each behavior has a finite set of surviving hypotheses H₁…Hₙ. Each hypothesis is an executable rule. For a candidate request *x*, each Hᵢ predicts an **abstract outcome** oᵢ(x):
 
 - validation families: `accept` or `reject:<signature>`, where the signature is the status plus the error body with the sent value masked;
-- default family: `same` or `different` relative to the request without the field.
+- default family: `same` or `different` relative to the request without the field;
+- computation families (Phase 4b): `value:<v>` for an output key, where *v* is the value as it decodes from JSON (a computed `-0` is sent as `-0` and decodes to `0`), or `reject:<signature>` for a program's own errors (division by zero, a minimum order).
 
 Predictions come from running the rule through the shared evaluator, not from hand-written per-family logic.
 
-Candidates are always the **baseline** (a valid seed example) with one or two fields changed. That is what lets an outcome be attributed to a field.
+Candidates are always the **baseline** (a valid seed example) with one or two fields changed. That is what lets an outcome be attributed to a field. Computation probes change up to three (an arithmetic pair, plus the dispatch value the behavior is about).
+
+**Two phases.** Every round, validation behaviors are scored first. Computation behaviors are scored only when no validation experiment is worth running. Their probes must stay inside what is confirmed as accepted, and their predictions run behind the confirmed defaults and type coercion (`docs/computation_discovery.md`).
 
 ## Prior weights
 
@@ -53,6 +56,10 @@ Other families can still meet neutral outcomes, for example a lookup value rejec
 
 It picks the most uncertain, most important behavior, then that behavior's *first untested candidate in generator order*. It never asks whether that candidate actually separates the hypotheses. That gap is exactly what information gain is supposed to close. The Phase 7 benchmark measures whether it matters.
 
+## Measurement probes (fixed score)
+
+The `factor` family must *measure* continuous parameters (a tier multiplier, a quantity breakpoint) before it can write any hypothesis. No finite hypothesis set exists yet, so information gain is undefined (zero survivors, zero bits). Those candidates carry `fixed_score = 1.0` (one bit, the most a binary split is worth), and both scorers use it as is. A behavior with pending measurements stays `open` even with no hypotheses. Once the measurements are complete, the fitted programs are verified by information gain like everything else. This is the one place where a candidate's value is asserted rather than computed. It is a documented exception, limited to the measurement plan in `FactorFamily`.
+
 ## Candidate generators
 
 | family | candidates |
@@ -63,6 +70,10 @@ It picks the most uncertain, most important behavior, then that behavior's *firs
 | lookup | tokens from the target's own responses (including error messages), case variants of accepted values, then a generic vocabulary (`experiment/vocabulary.py`) |
 | default | each accepted value, and null |
 | precedence | pairs of fields, each set to a *witness*: a value observed to trigger that field's own error |
+| output | each accepted value of each string field, null, missing |
+| formula | each numeric field alone and in pairs (one side from a small set incl. 0) over: small exact values, rounding ties at the observed places (also ±1000 away, so a minimum-order rule doesn't swallow them), and a 1-2-5 ladder across the accepted range. Restricted to confirmed bounds and integer-only fields |
+| factor | the measurement plan (fixed score, see above), then every dispatch value × every tier band × awkward prices (19.99, 33.33, …) for verification |
+| threshold | a grid between the largest rejected and smallest accepted value of a field, and probes *solved from the hypotheses*: for each surviving threshold c, the request whose subject lands just below, at, or just above c |
 
 Range hypotheses are re-proposed on a grid between the nearest rejected value L and the nearest accepted value U. The grid includes L, U, the "nice" numbers d·10ᵏ (d ∈ {1, 2, 5}) between them, and the midpoint. As L and U close in, the grid refines.
 

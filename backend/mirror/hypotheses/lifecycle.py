@@ -46,9 +46,18 @@ class BehaviorState:
     confirmed_id: str | None = None
     note: str = ""
     epoch: Any = None  # the family's observation_epoch at the last check
+    # Cached survivors. Liveness only changes in ``absorb`` and ``check`` (and when the
+    # driver clears ``hyps``), which call ``touch``; refuted hypotheses are kept so a
+    # re-proposal stays a no-op, which makes the full scan expensive for big spaces.
+    _alive: list[Hyp] | None = field(default=None, repr=False)
+
+    def touch(self) -> None:
+        self._alive = None
 
     def survivors(self) -> list[Hyp]:
-        return [h for h in self.hyps.values() if h.alive]
+        if self._alive is None:
+            self._alive = [h for h in self.hyps.values() if h.alive]
+        return list(self._alive)
 
 
 def absorb(state: BehaviorState, rules: Iterable[object], run_id: str, source: str) -> None:
@@ -56,6 +65,7 @@ def absorb(state: BehaviorState, rules: Iterable[object], run_id: str, source: s
     no-ops). Once any proposal carries a real error signature, hypotheses still using the
     unbound placeholder are retired as superseded: they would otherwise "disagree" with
     their bound twins forever on nothing but the placeholder."""
+    state.touch()
     proposed = []
     for rule in rules:
         hyp = make_hyp(run_id, state.behavior, rule, source)
@@ -81,6 +91,7 @@ def predicted(
 
 def check(state: BehaviorState, ctx: DiscoveryContext) -> None:
     """Apply every not-yet-checked evidence observation to every hypothesis."""
+    state.touch()
     epoch = state.family.observation_epoch(ctx, state.behavior)
     if epoch != state.epoch:
         # Earlier observations may now read differently: recompute every verdict.
@@ -95,8 +106,8 @@ def check(state: BehaviorState, ctx: DiscoveryContext) -> None:
     evidence = state.family.evidence(ctx, state.behavior)
     observed: dict[str, str] = {}
     for hyp in state.hyps.values():
-        if hyp.superseded:
-            continue
+        if hyp.superseded or (hyp.contradict and hyp.status == "refuted"):
+            continue  # refuted stays refuted until an epoch change clears the verdicts
         for obs in evidence:
             if obs.id in hyp.checked:
                 continue
@@ -154,7 +165,11 @@ def group_priority(state: BehaviorState, ctx: DiscoveryContext) -> Callable[[lis
 def confirmation(state: BehaviorState, ctx: DiscoveryContext, candidates: list[Candidate]) -> None:
     survivors = state.survivors()
     previous = state.confirmed_id
-    if not survivors:
+    if any(c.fixed_score is not None for c in candidates):
+        # Parameters are still being measured; hypotheses come after.
+        state.status, state.confirmed_id = "open", None
+        state.note = "measurements pending"
+    elif not survivors:
         state.status, state.confirmed_id = "unresolved", None
         state.note = "every proposed hypothesis was refuted"
     elif distinguishing(state, ctx, candidates):

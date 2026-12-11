@@ -4,6 +4,7 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
 from mirror.client import BlackBoxClient, Redactor
 from mirror.experiment.scoring import HeuristicScorer, InfoGainScorer, Scorer
 from mirror.hypotheses.families import default_families
@@ -86,3 +87,37 @@ def test_heuristic_scorer_runs_end_to_end(tmp_path: Path, live_calculator: str) 
     assert report.experiments == 60
     statuses = {b.key.split("::")[1]: b.status for b in report.behaviors}
     assert statuses["required"] in ("confirmed", "inferred")
+
+
+@pytest.mark.slow
+def test_resume_regrows_computation_behaviors(tmp_path: Path, live_calculator: str) -> None:
+    """Computation behaviors are created from observations, so an interrupted run that
+    resumes mid-computation must reach the same rules as an uninterrupted one."""
+
+    def new_run(repo: Repository) -> str:
+        return repo.create_run(
+            target="calculator",
+            base_url=live_calculator,
+            provider="deterministic",
+            strategy="mirror_ig",
+            seed=3,
+        ).id
+
+    whole_repo = Repository(make_engine(tmp_path / "whole.db"))
+    whole = _run(whole_repo, new_run(whole_repo), live_calculator, 600, InfoGainScorer())
+    assert whole.stop_reason == "no experiment scores above epsilon"
+    computing = [b for b in whole.behaviors if b.family == "formula"]
+    assert computing and all(b.status == "confirmed" for b in computing)
+
+    db = tmp_path / "split.db"
+    repo = Repository(make_engine(db))
+    run_id = new_run(repo)
+    cut = whole.experiments - 15  # inside the computation phase
+    assert _run(repo, run_id, live_calculator, cut, InfoGainScorer()).experiments == cut
+    resumed = _run(Repository(make_engine(db)), run_id, live_calculator, 600, InfoGainScorer())
+
+    def rules(report: DiscoveryReport) -> dict[str, object]:
+        return {b.key: (b.status, canonical(b.rule)) for b in report.behaviors}
+
+    assert resumed.experiments == whole.experiments
+    assert rules(resumed) == rules(whole)

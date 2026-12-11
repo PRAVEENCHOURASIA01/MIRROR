@@ -103,6 +103,9 @@ class InfoGainScorer:
     def score_candidate(
         self, state: BehaviorState, ctx: DiscoveryContext, cand: Candidate
     ) -> Scored:
+        if cand.fixed_score is not None:
+            reason = f"measurement (fixed score {cand.fixed_score}); {cand.reason}"
+            return Scored(state.behavior.key, cand, cand.fixed_score, cand.fixed_score, {}, reason)
         survivors = sorted(state.survivors(), key=lambda h: (h.complexity, h.id))
         ws = weights(survivors, self.lam)
         preds = [predicted(state, ctx, h, cand.delta) for h in survivors]
@@ -152,9 +155,14 @@ class HeuristicScorer:
                 candidates.get(state.behavior.key, []), key=lambda c: (c.priority, c.delta.key())
             )
             survivors = state.survivors()
-            if not pool or len(survivors) < 2:
+            measurements = [c for c in pool if c.fixed_score is not None]
+            if measurements:
+                pool = measurements  # parameters must be measured before anything is compared
+                uncertainty = 1.0
+            elif not pool or len(survivors) < 2:
                 continue
-            uncertainty = 1.0 - max(weights(survivors, self.lam))
+            else:
+                uncertainty = 1.0 - max(weights(survivors, self.lam))
             score = uncertainty * state.family.importance / self.cost
             reason = (
                 f"uncertainty {uncertainty:.3f} x importance "

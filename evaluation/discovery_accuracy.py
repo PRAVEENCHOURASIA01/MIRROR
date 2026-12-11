@@ -1,4 +1,7 @@
-"""Score a discovery report against ground truth (validation families, Phase 4a).
+"""Score a discovery report against ground truth.
+
+Validation families (Phase 4a) are scored here; computation behaviors (Phase 4b) in
+``computation_accuracy``.
 
 Comparison is *semantic*: two rules match if they behave the same on the field's
 domain, e.g. on an integer field ``min 0 exclusive`` equals ``min 1 inclusive``.
@@ -112,7 +115,9 @@ def score_report(target: str, seed: int, behaviors: list[Any]) -> list[Verdict]:
         rule = b.rule if b.status in ("confirmed", "inferred") else None
         verdict, detail = _judge(b.family, expected, rule)
         out.append(Verdict(b.key, b.family, verdict, b.status, detail))
-    return out
+    from evaluation.computation_accuracy import score_computation
+
+    return out + score_computation(target, seed, behaviors)
 
 
 def _judge(family: str, expected: Any, rule: dict[str, Any] | None) -> tuple[str, str]:
