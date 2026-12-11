@@ -189,6 +189,16 @@ class Precedence(_Model):
         return self
 
 
+class NoConstraint(_Model):
+    """Explicitly "no rule of this family applies" (e.g. a field is optional, a range has no
+    lower bound, a string field accepts any value). Evaluates as a no-op anywhere; it lets
+    hypotheses and the spec state a negative finding instead of omitting it."""
+
+    kind: Literal["none"] = "none"
+    field: str
+    family: str
+
+
 # ----------------------------------------------------------------- computation rules
 
 
@@ -285,6 +295,7 @@ Rule = Annotated[
     | NumericRange
     | Default
     | Precedence
+    | NoConstraint
     | Lookup
     | Threshold
     | Tiered

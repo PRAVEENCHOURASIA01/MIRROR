@@ -10,6 +10,7 @@ from collections.abc import Sequence
 from typing import Any
 
 from sqlalchemy import Engine, func
+from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlmodel import Session, col, select
 
 from mirror.client.models import Exchange
@@ -207,6 +208,46 @@ class Repository:
             s.add(hyp)
             s.commit()
         return hyp
+
+    def upsert_hypotheses(self, hypotheses: Sequence[Hypothesis]) -> None:
+        """Insert or update many hypotheses in one transaction (ids are deterministic)."""
+        if not hypotheses:
+            return
+        now = utcnow()
+        rows = [
+            {
+                "id": h.id,
+                "run_id": h.run_id,
+                "behavior_key": h.behavior_key,
+                "rule": h.rule,
+                "source": h.source,
+                "status": h.status,
+                "supporting_observation_ids": list(h.supporting_observation_ids),
+                "contradicting_observation_ids": list(h.contradicting_observation_ids),
+                "superseded_by": h.superseded_by,
+                "created_at": now,
+                "updated_at": now,
+            }
+            for h in hypotheses
+        ]
+        table = Hypothesis.__table__  # type: ignore[attr-defined]
+        stmt = sqlite_insert(table)
+        stmt = stmt.on_conflict_do_update(
+            index_elements=["id"],
+            set_={
+                c: stmt.excluded[c]
+                for c in (
+                    "status",
+                    "supporting_observation_ids",
+                    "contradicting_observation_ids",
+                    "superseded_by",
+                    "updated_at",
+                )
+            },
+        )
+        with self._engine.begin() as conn:
+            for start in range(0, len(rows), 500):
+                conn.execute(stmt, rows[start : start + 500])
 
     def hypotheses(self, run_id: str, behavior_key: str | None = None) -> Sequence[Hypothesis]:
         with self._session() as s:

@@ -44,6 +44,7 @@ from mirror.rules.model import (
     Formula,
     Lit,
     Lookup,
+    NoConstraint,
     Num,
     NumericRange,
     PassBranch,
@@ -340,6 +341,8 @@ def _execute(
     elif isinstance(rule, Conjunction):
         for member in rule.rules:
             _execute(member, fields, variables, trace)
+    elif isinstance(rule, NoConstraint):
+        pass
     else:
         raise AssertionError(f"rule kind {rule.kind} is not executable")
 

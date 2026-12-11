@@ -16,10 +16,11 @@ secret it contained, and sending the placeholder would be a different experiment
 
 from __future__ import annotations
 
+from collections.abc import Callable
 from dataclasses import dataclass
 from typing import Any, Literal
 
-from mirror.client import BlackBoxClient, RequestSpec
+from mirror.client import BlackBoxClient, Exchange, RequestSpec
 from mirror.client.redaction import REDACTED
 from mirror.jsonutil import dumps
 from mirror.logging import get_logger
@@ -57,14 +58,29 @@ class ExperimentExecutor:
         self._client = client
         self._target = target
 
-    def execute(self, run_id: str, spec: RequestSpec, **meta: Any) -> Observation:
+    def execute(
+        self,
+        run_id: str,
+        spec: RequestSpec,
+        surprise: Callable[[Exchange], bool] | None = None,
+        **meta: Any,
+    ) -> Observation:
+        """Run one experiment. ``surprise(exchange)`` decides the ``surprising`` flag."""
         exp = self._repo.plan_experiment(run_id, self._client.redact(spec), **meta)
-        return self._send(exp.id, spec)
+        return self._send(exp.id, spec, surprise)
 
-    def _send(self, experiment_id: str, spec: RequestSpec) -> Observation:
+    def _send(
+        self,
+        experiment_id: str,
+        spec: RequestSpec,
+        surprise: Callable[[Exchange], bool] | None = None,
+    ) -> Observation:
         self._repo.mark_attempt(experiment_id)
         exchange = self._client.send(spec)
-        return self._repo.record_observation(experiment_id, exchange, target=self._target)
+        flag = bool(surprise(exchange)) if surprise else False
+        return self._repo.record_observation(
+            experiment_id, exchange, target=self._target, surprising=flag
+        )
 
     def recover(self, run_id: str, policy: RecoveryPolicy = "resend") -> list[Observation]:
         recovered: list[Observation] = []

@@ -28,6 +28,8 @@ package = false
 [tool.pytest.ini_options]
 pythonpath = ["backend", "."]
 testpaths = ["backend/tests", "targets", "evaluation/tests"]
+markers = ["slow: end-to-end runs against live targets (make test-slow)"]
+addopts = "-m 'not slow'"
 
 [tool.ruff]
 line-length = 100

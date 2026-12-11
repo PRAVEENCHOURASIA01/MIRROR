@@ -1,0 +1,321 @@
+"""Discovery driver: experiment → observe → check → propose → select, for one endpoint.
+
+This is the minimal deterministic loop Phase 4 needs in order to run families against a
+real target. Phase 6 wraps it with spec rebuilding, the replica, budgets for tokens, and
+the full set of stopping conditions. Everything here is rebuilt from the database on
+start, so an interrupted run resumes by simply running again.
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, field
+from typing import Any
+
+from mirror.behaviors.model import Behavior, behaviors_for
+from mirror.client import Exchange, RequestSpec
+from mirror.experiment.scoring import Scored, Scorer
+from mirror.hypotheses.context import DiscoveryContext, ObsView
+from mirror.hypotheses.core import ACCEPT, Delta, Verdict, match
+from mirror.hypotheses.families.base import Candidate, Family, Hyp
+from mirror.hypotheses.families.relational import PrecedenceFamily
+from mirror.hypotheses.lifecycle import (
+    BehaviorState,
+    absorb,
+    best_group,
+    check,
+    confirmation,
+    group_priority,
+    predicted,
+)
+from mirror.jsonutil import JSON
+from mirror.logging import get_logger
+from mirror.loop.executor import ExperimentExecutor
+from mirror.reasoning.base import ReasoningProvider
+from mirror.rules import NoConstraint, rule_to_json
+from mirror.storage import Repository
+from mirror.storage.models import Hypothesis
+from mirror.surface import EndpointSurface
+
+log = get_logger(__name__)
+
+_GATES = {
+    "range_min": ("type",),
+    "range_max": ("type",),
+    "lookup": ("type",),
+}
+_WITNESS_ORDER = ("type", "required", "lookup", "range_min", "range_max")
+
+
+@dataclass(frozen=True)
+class DiscoveryConfig:
+    budget: int = 400  # experiments, including the baseline
+    epsilon: float = 1e-3  # minimum score worth an experiment
+
+
+@dataclass(frozen=True)
+class BehaviorReport:
+    key: str
+    family: str
+    field: str | None
+    status: str  # confirmed | inferred | unresolved | not_started
+    rule: JSON
+    survivors: int
+    support: int
+    note: str
+
+
+@dataclass
+class DiscoveryReport:
+    run_id: str
+    experiments: int
+    stop_reason: str
+    behaviors: list[BehaviorReport] = field(default_factory=list)
+
+    def by_key(self) -> dict[str, BehaviorReport]:
+        return {b.key: b for b in self.behaviors}
+
+
+class Discovery:
+    def __init__(
+        self,
+        repo: Repository,
+        executor: ExperimentExecutor,
+        endpoint: EndpointSurface,
+        run_id: str,
+        provider: ReasoningProvider,
+        scorer: Scorer,
+        families: dict[str, Family],
+        config: DiscoveryConfig | None = None,
+    ) -> None:
+        self.repo, self.executor, self.endpoint = repo, executor, endpoint
+        self.run_id, self.provider, self.scorer = run_id, provider, scorer
+        self.families, self.config = families, config or DiscoveryConfig()
+        self.ctx = DiscoveryContext(endpoint)
+        self.states = {b.key: BehaviorState(b, families[b.family]) for b in behaviors_for(endpoint)}
+        self._evidence_seen: dict[str, tuple[str, ...]] = {}
+
+    # --------------------------------------------------------------------- state
+
+    def _rebuild(self) -> None:
+        for obs in self.repo.observations(self.run_id):
+            body = obs.request.get("json")
+            if isinstance(body, dict) and obs.path == self.endpoint.path:
+                exp_seq = len(self.ctx.observations) + 1
+                self.ctx.add(obs.id, exp_seq, body, obs.status, obs.body)
+
+    def _active(self, state: BehaviorState) -> bool:
+        b = state.behavior
+        # "unresolved" is not terminal: new evidence (e.g. newly accepted values) can make
+        # the provider propose hypotheses it couldn't before, so it keeps being refreshed.
+        for gate in _GATES.get(b.family, ()):
+            if self.states[f"{b.endpoint}::{gate}::{b.field}"].status == "open":
+                return False
+        if b.family == "default":
+            req = self.states[f"{b.endpoint}::required::{b.field}"]
+            if req.status != "confirmed" or not isinstance(
+                req.hyps[req.confirmed_id or ""].rule, NoConstraint
+            ):
+                return False
+        # precedence is activated explicitly once everything else is settled
+        return b.family != "precedence"
+
+    def _refresh(self, state: BehaviorState) -> None:
+        family = state.family
+        evidence_ids = tuple(o.id for o in family.evidence(self.ctx, state.behavior))
+        facts_key = repr(family.facts(self.ctx, state.behavior))
+        signature = (*evidence_ids, facts_key)
+        if self._evidence_seen.get(state.behavior.key) != signature or not state.hyps:
+            self._evidence_seen[state.behavior.key] = signature
+            result = self.provider.propose_hypotheses(family.summarize(self.ctx, state.behavior))
+            for rejected in result.rejected:
+                log.warning("proposal rejected", behavior=state.behavior.key, error=rejected.error)
+            absorb(state, result.accepted, self.run_id, self.provider.name)
+        check(state, self.ctx)
+
+    def _witnesses(self) -> dict[str, tuple[Any, str]]:
+        out: dict[str, tuple[Any, str]] = {}
+        for f in self.endpoint.request_fields:
+            for fam in _WITNESS_ORDER:
+                st = self.states.get(f"{self.endpoint.endpoint_id}::{fam}::{f.name}")
+                if st is None or st.status != "confirmed":
+                    continue
+                hyp = st.hyps[st.confirmed_id or ""]
+                if hyp.sig is None:
+                    continue
+                obs = next(
+                    (o for o in self.ctx.single(f.name) if o.abstract == f"reject:{hyp.sig}"), None
+                )
+                if obs is not None:
+                    out[f.name] = (obs.delta.value(f.name), hyp.sig)
+                    break
+        return out
+
+    # ---------------------------------------------------------------- one round
+
+    def _round(self) -> Scored | None:
+        candidates: dict[str, list[Candidate]] = {}
+        open_states: list[BehaviorState] = []
+        for state in self.states.values():
+            if state.behavior.family == "precedence" or not self._active(state):
+                continue
+            self._refresh(state)
+            cands = state.family.candidates(self.ctx, state.behavior)
+            candidates[state.behavior.key] = cands
+            confirmation(state, self.ctx, cands)
+            if state.status == "open":
+                open_states.append(state)
+        best = self.scorer.best(open_states, self.ctx, candidates)
+        if best is not None and best.score > self.config.epsilon:
+            return best
+        # Everything else is settled or stalled: precedence gets its turn.
+        prec_state = self.states[f"{self.endpoint.endpoint_id}::precedence::*"]
+        family = prec_state.family
+        assert isinstance(family, PrecedenceFamily)
+        witnesses = self._witnesses()
+        if set(witnesses) != set(family.witnesses):
+            family.set_witnesses(witnesses)
+            prec_state.hyps.clear()
+            self._evidence_seen.pop(prec_state.behavior.key, None)
+        if len(witnesses) < 2:
+            prec_state.status, prec_state.note = (
+                "unresolved",
+                "fewer than two fields have a known error",
+            )
+            return None
+        self._refresh(prec_state)
+        cands = family.candidates(self.ctx, prec_state.behavior)
+        confirmation(prec_state, self.ctx, cands)
+        if prec_state.status != "open":
+            return None
+        best = self.scorer.best([prec_state], self.ctx, {prec_state.behavior.key: cands})
+        return best if best is not None and best.score > self.config.epsilon else None
+
+    def _surprise(self, scored: Scored) -> Any:
+        state = self.states[scored.behavior_key]
+
+        def judge(exchange: Exchange) -> bool:
+            resp = exchange.response
+            view = self.ctx.preview(
+                scored.candidate.delta, resp.status if resp else None, resp.body if resp else None
+            )
+            observed = state.family.observe(self.ctx, state.behavior, view)
+            return not any(
+                match(
+                    predicted(state, self.ctx, h, scored.candidate.delta),
+                    observed,
+                    state.family.claimed(h),
+                )
+                is Verdict.SUPPORT
+                for h in state.survivors()
+            )
+
+        return judge
+
+    def _execute(self, delta: Delta, **meta: Any) -> ObsView:
+        request = delta.apply(self.ctx.baseline)
+        spec = RequestSpec.json(self.endpoint.method, self.endpoint.path, request)  # type: ignore[arg-type]
+        obs = self.executor.execute(self.run_id, spec, **meta)
+        return self.ctx.add(obs.id, len(self.ctx.observations) + 1, request, obs.status, obs.body)
+
+    def _persist(self) -> None:
+        rows = []
+        for state in self.states.values():
+            for hyp in state.hyps.values():
+                if hyp.dirty:
+                    rows.append(_to_row(self.run_id, hyp))
+                    hyp.dirty = False
+        self.repo.upsert_hypotheses(rows)
+
+    # --------------------------------------------------------------------- run
+
+    def run(self) -> DiscoveryReport:
+        self._rebuild()
+        used = self.repo.count_observations(self.run_id)
+        if self.ctx.baseline_obs is None:
+            if used >= self.config.budget:
+                return self._report(used, "budget exhausted before baseline")
+            self._execute(
+                Delta(()), behavior_key="baseline", category="baseline", reason="seed example"
+            )
+            used += 1
+        baseline = self.ctx.baseline_obs
+        assert baseline is not None
+        if baseline.abstract != ACCEPT:
+            return self._report(used, f"seed example was not accepted (status {baseline.status})")
+        stop = "no experiment scores above epsilon"
+        rounds = 0
+        while True:
+            scored = self._round()
+            rounds += 1
+            if rounds % 20 == 0:
+                # Hypotheses in the DB are a record for the dashboard; on resume they are
+                # recomputed from observations, so persisting every round isn't needed.
+                self._persist()
+            if scored is None:
+                break
+            if used >= self.config.budget:
+                stop = "experiment budget exhausted"
+                break
+            state = self.states[scored.behavior_key]
+            self._execute(
+                scored.candidate.delta,
+                surprise=self._surprise(scored),
+                behavior_key=scored.behavior_key,
+                category=state.behavior.family,
+                hypothesis_ids=[h.id for h in state.survivors()],
+                predictions=scored.partition,
+                score=scored.score,
+                scorer=self.scorer.name,
+                reason=scored.reason,
+            )
+            used += 1
+        self._persist()
+        self.repo.add_decision(self.run_id, "discovery_stopped", stop, {"experiments": used})
+        return self._report(used, stop)
+
+    def _report(self, used: int, stop: str) -> DiscoveryReport:
+        report = DiscoveryReport(self.run_id, used, stop)
+        for state in self.states.values():
+            survivors = state.survivors()
+            rule: JSON = None
+            status = "not_started" if not state.hyps else state.status
+            hyp: Hyp | None = None
+            if state.status == "confirmed" and state.confirmed_id:
+                hyp = state.hyps[state.confirmed_id]
+            elif state.status == "open" and survivors:
+                hyp = state.family.representative(
+                    best_group(survivors, group_priority(state, self.ctx))
+                )
+                status = "inferred"
+            if hyp is not None:
+                rule = rule_to_json(hyp.rule)
+            report.behaviors.append(
+                BehaviorReport(
+                    state.behavior.key,
+                    state.behavior.family,
+                    state.behavior.field,
+                    status,
+                    rule,
+                    len(survivors),
+                    len(hyp.support) if hyp else 0,
+                    state.note,
+                )
+            )
+        return report
+
+
+def _to_row(run_id: str, hyp: Hyp) -> Hypothesis:
+    return Hypothesis(
+        id=hyp.id,
+        run_id=run_id,
+        behavior_key=hyp.behavior_key,
+        rule=rule_to_json(hyp.rule),
+        source=hyp.source,
+        status=hyp.status,
+        supporting_observation_ids=list(hyp.support),
+        contradicting_observation_ids=list(hyp.contradict),
+        superseded_by="signature-bound hypotheses" if hyp.superseded else None,
+    )
+
+
+__all__ = ["Behavior", "Discovery", "DiscoveryConfig", "DiscoveryReport"]

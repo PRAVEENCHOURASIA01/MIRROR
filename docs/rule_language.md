@@ -23,6 +23,7 @@ Every JSON value has exactly one kind, so "which types does a field accept?" is 
 | rule | role |
 |---|---|
 | `RequiredField`, `TypeConstraint`, `NumericRange`, `Default`, `Precedence` | validation; top level only |
+| `NoConstraint(field, family)` | the explicit "no rule" answer for one behavior (e.g. *optional*, *no lower bound*, *any string*); a no-op when evaluated. It lets "nothing here" compete as a hypothesis and be confirmed like any other |
 | `Lookup(field, table, case_insensitive, unknown?)` | validates (if `unknown` is set) and dispatches to a rule per value |
 | `Threshold(subject, op, value, then, otherwise)` | branches: `error` / `assign` / `pass` |
 | `Tiered(subject, output, tiers, below?)` | piecewise constant; highest band reached wins |

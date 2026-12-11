@@ -1,8 +1,11 @@
-.PHONY: test lint typecheck contracts check targets
+.PHONY: test test-slow lint typecheck contracts check targets
 export PYTHONPATH := backend:.
 
 test:
 	uv run pytest -q
+
+test-slow:
+	uv run pytest -q -m slow
 
 lint:
 	uv run ruff check .
