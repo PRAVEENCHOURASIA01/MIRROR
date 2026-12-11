@@ -93,6 +93,7 @@ class RunManager:
             provider=req.provider,
             strategy=req.strategy,
             seed=req.seed,
+            config={"surface": str(target.surface)},
             budget=budgets.to_json(),
         )
         self._launch(run.id)

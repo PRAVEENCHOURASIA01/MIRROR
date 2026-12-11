@@ -25,12 +25,14 @@ from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, ConfigDict, Field
 
 from mirror.api.runner import PROVIDERS, RunManager, RunRequest, run_summary
-from mirror.api.targets import TargetConfig, load_targets
+from mirror.api.targets import TargetConfig, load_targets, surface_for_run
 from mirror.config import Settings, get_settings
 from mirror.errors import ConfigError, StorageError
 from mirror.jsonutil import dumps
 from mirror.storage import Repository, make_engine
 from mirror.strategies import STRATEGIES
+from mirror.tools.doctor import diagnose
+from mirror.tools.explain import explain
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
 
@@ -107,6 +109,14 @@ def create_app(
             and bool(settings.anthropic_model),
             "defaults": {"budget": settings.budget_experiments, "tokens": settings.budget_tokens},
         }
+
+    @app.get("/api/targets/{name}/doctor")
+    def doctor(name: str) -> Any:
+        target = targets.get(name)
+        if target is None:
+            raise HTTPException(404, f"target {name!r} not configured")
+        surface = target.surface if target.surface.is_absolute() else REPO_ROOT / target.surface
+        return diagnose(target.base_url, surface, settings).to_json()
 
     @app.get("/api/targets")
     def list_targets() -> Any:
@@ -309,6 +319,15 @@ def create_app(
         ]  # fmt: skip
 
     # ----------------------------------------------------------------- specs
+
+    @app.get("/api/runs/{run_id}/explain")
+    def explain_run(run_id: str) -> Any:
+        run = _run_or_404(run_id)
+        try:
+            endpoint = surface_for_run(run, targets, REPO_ROOT)
+        except ConfigError as exc:
+            raise HTTPException(409, str(exc)) from exc
+        return explain(repo, run_id, endpoint).to_json()
 
     @app.get("/api/runs/{run_id}/spec")
     def latest_spec(run_id: str) -> Any:

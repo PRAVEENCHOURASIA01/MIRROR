@@ -15,6 +15,11 @@
       "name": "openfisca",
       "base_url": "http://127.0.0.1:9000",
       "surface": "surfaces/openfisca.json"
+    },
+    {
+      "name": "opa_insurance",
+      "base_url": "http://127.0.0.1:9101",
+      "surface": "surfaces/opa_insurance.json"
     }
   ]
 }

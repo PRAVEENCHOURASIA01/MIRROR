@@ -216,10 +216,26 @@ for the dashboard. Docker is optional, and only needed for the sandboxed replica
 
 ```bash
 uv sync
-make check          # ruff, mypy --strict, import contracts, 574 tests
+make check          # ruff, mypy --strict, import contracts, tests
 make demo           # acceptance demo, no API keys
 make benchmark ARGS="--seeds 0-9 --budgets 150,400 --workers 4"
 ```
+
+### Your own local API
+
+```bash
+make mirror ARGS="doctor --url http://127.0.0.1:9000 --surface surfaces/mine.json"
+make mirror ARGS="run --url http://127.0.0.1:9000 --surface surfaces/mine.json --budget 500"
+make mirror ARGS="explain <run-id>"      # why behaviors are open, what would settle them
+make mirror ARGS="import-har capture.har --target mine --out surfaces/mine.json"
+make mirror ARGS="mcp"                   # the same tools for a coding agent, over MCP
+```
+
+`doctor` refuses non-local targets and checks the target is reachable, deterministic and
+reports errors with error statuses. See [`docs/tools.md`](docs/tools.md). Two worked
+examples on real open-source engines, with their failures:
+[OpenFisca](examples/openfisca/README.md) and
+[Open Policy Agent](examples/opa/README.md).
 
 Configuration is environment-only; see [`.env.example`](.env.example). The default
 provider is `deterministic`. To try the LLM assistant, set `MIRROR_PROVIDER=anthropic`,
@@ -250,8 +266,10 @@ More detail on each, written as interview-style Q&A:
 
 ## Limitations
 
-- **Two synthetic targets.** The rule families were designed around them. There is no
-  evidence yet about real-world APIs.
+- **Two synthetic targets, two real engines.** The rule families were designed around
+  the synthetic targets. On OpenFisca and OPA (`examples/`) validation rules mostly
+  came out right and computations did not (formulas beyond two fields, marginal scales,
+  lists of errors).
 - **Coupons and other pattern-shaped values** are out of reach of the generic vocabulary.
   This is why pricing stops at 61%.
 - **Interactions** not modelled as a behavior are invisible. Behaviors are investigated
@@ -266,9 +284,11 @@ More detail on each, written as interview-style Q&A:
   inputs, which share discovery's blind spots: pricing shows 40/40 there, against 305/500
   held-out. Reported numbers always use the held-out set.
 - **Deterministic targets are assumed.** The information-gain math and the confirmation
-  criterion rely on it. Detecting a nondeterministic target was designed
-  (architecture P6) but is not implemented: a noisy target would simply refute
-  hypotheses.
+  criterion rely on it. `doctor` repeats the seed request three times before a run,
+  which catches request ids and timestamps; nothing is checked during the run, so rare
+  noise would simply refute hypotheses.
+- **Errors must be status codes.** Any 2xx counts as accepted. An API that answers 200
+  with `{"error": ...}` gives useless confirmations; `doctor` warns about it.
 - **No browser end-to-end tests for the dashboard.** It was checked by hand.
 
 ---
@@ -282,6 +302,8 @@ More detail on each, written as interview-style Q&A:
 | `evaluation/` | ground truth translation, held-out generator, benchmark, acceptance demo (the only code allowed to read the targets' rules) |
 | `frontend/` | the dashboard (React, TypeScript, three.js) |
 | `surfaces/` | what MIRROR is told about each target |
+| `backend/mirror/tools/` | doctor, explain, HAR import, CLI, MCP server |
+| `examples/` | MIRROR on OpenFisca and Open Policy Agent, with adapters and case studies |
 | `config/` | comparison normalizations and dashboard targets |
 | `docs/` | architecture and per-phase design notes |
 | `evaluation/results/` | committed benchmark and demo results |

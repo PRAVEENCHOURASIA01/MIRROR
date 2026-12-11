@@ -213,3 +213,21 @@ def test_runs_left_running_by_a_restart_are_interrupted(tmp_path: Path) -> None:
     repo.set_run_status(run.id, "running")
     RunManager(repo, Settings(_env_file=None), load_targets(REPO / "config/targets.json"), REPO)  # type: ignore[call-arg]
     assert repo.get_run(run.id).status == "interrupted"
+
+
+def test_doctor_and_explain_endpoints(api: tuple[TestClient, RunManager]) -> None:
+    client, _ = api
+    doc = _get(client, "/api/targets/calculator/doctor")
+    names = {c["name"]: c["status"] for c in doc["checks"]}
+    assert doc["ok"] and names["deterministic"] == "ok" and names["seed example accepted"] == "ok"
+    assert client.get("/api/targets/nope/doctor").status_code == 404
+
+    run_id = client.post("/api/runs", json={"target": "calculator", "budget": 60}).json()["id"]
+    _wait(client, run_id)
+    report = _get(client, f"/api/runs/{run_id}/explain")
+    spec = _get(client, f"/api/runs/{run_id}/spec")["spec"]
+    assert report["spec_version"] == _get(client, f"/api/runs/{run_id}/spec")["version"]
+    assert {u["behavior_key"] for u in report["unresolved"]} <= {
+        u["behavior_key"] for u in spec["unresolved"]
+    }
+    assert all(u["limit"] for u in report["unresolved"])

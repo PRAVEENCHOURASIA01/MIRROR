@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
+from typing import Any
 from urllib.parse import urlsplit
 
 from pydantic import BaseModel, ConfigDict, field_validator
@@ -46,3 +47,19 @@ def load_targets(path: Path) -> dict[str, TargetConfig]:
     except (OSError, KeyError, ValueError) as exc:
         raise ConfigError(f"invalid targets config {path}: {exc}") from exc
     return {t.name: t for t in targets}
+
+
+def surface_for_run(run: Any, targets: dict[str, TargetConfig], root: Path) -> EndpointSurface:
+    """The endpoint a run investigated: the surface recorded on the run, else its target's."""
+    recorded = (run.config or {}).get("surface")
+    if recorded:
+        path = Path(recorded)
+        path = path if path.is_absolute() else root / path
+        if path.exists():
+            return load_surface(path).endpoints[0]
+    target = targets.get(run.target)
+    if target is None:
+        raise ConfigError(
+            f"no surface known for run {run.id}: target {run.target!r} not configured"
+        )
+    return target.endpoint(root)

@@ -1,4 +1,4 @@
-.PHONY: test test-slow lint typecheck contracts check targets demo benchmark frontend frontend-check dashboard dashboard-api
+.PHONY: test test-slow lint typecheck contracts check targets demo benchmark frontend frontend-check dashboard dashboard-api mirror
 export PYTHONPATH := backend:.
 
 test:
@@ -39,3 +39,7 @@ dashboard: frontend dashboard-api
 
 dashboard-api:
 	uv run uvicorn mirror.api.app:app --app-dir backend --host 127.0.0.1 --port 8000
+
+# CLI: make mirror ARGS="doctor --url http://127.0.0.1:9000 --surface surfaces/x.json"
+mirror:
+	uv run python -m mirror.tools.cli $(ARGS)

@@ -21,9 +21,13 @@ dev = [
     "mypy",
     "import-linter",
     {include-group = "llm"},
+    {include-group = "mcp"},
 ]
 llm = [
     "anthropic>=2.20.0",
+]
+mcp = [
+    "mcp",
 ]
 
 [tool.uv]
@@ -86,3 +90,10 @@ type = "forbidden"
 source_modules = ["mirror"]
 forbidden_modules = ["anthropic"]
 ignore_imports = ["mirror.reasoning.anthropic -> anthropic"]
+
+[[tool.importlinter.contracts]]
+name = "MCP is optional: only the MCP server module imports the SDK"
+type = "forbidden"
+source_modules = ["mirror"]
+forbidden_modules = ["mcp", "mcp_types"]
+ignore_imports = ["mirror.tools.mcp_server -> mcp", "mirror.tools.mcp_server -> mcp_types"]
