@@ -1,0 +1,22 @@
+{
+  "target": "pricing",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/quote",
+      "request_fields": [
+        {"name": "base_price", "nominal_type": "number"},
+        {"name": "quantity", "nominal_type": "number"},
+        {"name": "customer_tier", "nominal_type": "string"},
+        {"name": "coupon", "nominal_type": "string"}
+      ],
+      "response_fields": [
+        {"name": "subtotal", "nominal_type": "number"},
+        {"name": "final_price", "nominal_type": "number"},
+        {"name": "customer_tier", "nominal_type": "string"},
+        {"name": "applied_coupon", "nominal_type": "string"}
+      ],
+      "seed_examples": [{"base_price": 20.0, "quantity": 3}]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+[project]
+name = "mirror"
+version = "0.1.0"
+description = "Black-box behavior discovery and replication engine"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "fastapi",
+    "uvicorn[standard]",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "httpx",
+    "hypothesis",
+    "ruff",
+    "mypy",
+    "import-linter",
+]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+pythonpath = ["backend", "."]
+testpaths = ["backend/tests", "targets", "evaluation/tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+mypy_path = ["backend", "."]
+explicit_package_bases = true
+
+[tool.importlinter]
+root_packages = ["mirror", "targets", "evaluation"]
+include_external_packages = false
+
+[[tool.importlinter.contracts]]
+name = "MIRROR must not import targets or evaluation (data-leakage prevention)"
+type = "forbidden"
+source_modules = ["mirror"]
+forbidden_modules = ["targets", "evaluation"]
+
+[[tool.importlinter.contracts]]
+name = "Targets are standalone: no imports of mirror or evaluation"
+type = "forbidden"
+source_modules = ["targets"]
+forbidden_modules = ["mirror", "evaluation"]

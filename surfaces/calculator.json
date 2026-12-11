@@ -1,0 +1,19 @@
+{
+  "target": "calculator",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/calculate",
+      "request_fields": [
+        {"name": "a", "nominal_type": "number"},
+        {"name": "b", "nominal_type": "number"},
+        {"name": "op", "nominal_type": "string"}
+      ],
+      "response_fields": [
+        {"name": "op", "nominal_type": "string"},
+        {"name": "result", "nominal_type": "number"}
+      ],
+      "seed_examples": [{"a": 6, "b": 3, "op": "add"}]
+    }
+  ]
+}
