@@ -64,6 +64,7 @@ class BehaviorReport:
     survivors: int
     support: int
     note: str
+    context: tuple[tuple[str, Any], ...] = ()  # dispatch values, e.g. (("op", "add"),)
 
 
 @dataclass
@@ -359,6 +360,7 @@ class Discovery:
                     len(survivors),
                     len(hyp.support) if hyp else 0,
                     state.note,
+                    state.behavior.context,
                 )
             )
         return report

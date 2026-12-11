@@ -294,6 +294,8 @@ erDiagram
 ```
 `confirmed` = from a confirmed hypothesis. `inferred` = the highest-weight consistent hypothesis of a not-yet-confirmed behavior.
 
+**As built in Phase 5:** see `docs/replica_and_difftest.md`. The spec adds `outputs` (response key → family, for attribution) and `notes`. Rules are labelled per discovered behavior, not per hypothesis id.
+
 ### 4.7 Replica and sandbox
 
 Generic FastAPI app: on startup loads `spec.json` from a read-only mount, registers one route per endpoint, calls `rules.evaluate`. Imports only `mirror.rules` (enforced by an import contract). Docker: `python:3.12-slim`, non-root UID, `--read-only`, `--tmpfs /tmp`, `--memory 256m --cpus 0.5`, `--cap-drop ALL`, `--security-opt no-new-privileges`, on an `internal: true` Docker network reached by the difftest runner. Local fallback `MIRROR_REPLICA_MODE=local_unsandboxed` runs uvicorn as a subprocess on 127.0.0.1 and prints a warning on every run.
@@ -301,6 +303,8 @@ Generic FastAPI app: on startup loads `spec.json` from a read-only mount, regist
 ### 4.8 Differential testing
 
 Normalizer applies only entries from `config/normalizations.yaml` (each with a `justification`; loading fails without one). Comparator checks, in order: status → JSON structure → missing/extra fields → nulls → types → numeric (Decimal exact unless a tolerance is configured for that path) → string/messages. Each mismatch gets one primary category (`status`, `structure`, `missing_field`, `extra_field`, `type`, `numeric`, `message`, `replica_error`) plus the rule family attributed by which spec rule produced the replica's value (the evaluator returns a trace).
+
+**As built in Phase 5:** as above, with two changes. Normalizations live in `config/normalizations.json` (JSON, to avoid an undeclared YAML dependency), and a `null` category is added. The Docker sandbox is implemented but has not yet been run (no daemon on the development machine); see `docs/replica_and_difftest.md`.
 
 ### 4.9 Isolation enforcement
 

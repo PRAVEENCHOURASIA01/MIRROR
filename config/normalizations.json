@@ -1,0 +1,4 @@
+{
+  "comment": "Differential-test normalizations. Each entry must carry a justification; loading fails without one. Only status and JSON body are compared (headers never are: date/server headers differ by construction, and the replica adds x-mirror-* headers). No body normalization is needed for the reference targets, which are deterministic.",
+  "normalizations": []
+}

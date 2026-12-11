@@ -1,0 +1,3 @@
+*
+!backend/mirror
+backend/mirror/**/__pycache__

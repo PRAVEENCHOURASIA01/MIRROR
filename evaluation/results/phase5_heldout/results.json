@@ -1,0 +1,1627 @@
+[
+  {
+    "target": "calculator",
+    "seed": 0,
+    "experiments": 213,
+    "confirmed": 18,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            475,
+            475
+          ],
+          "absent": [
+            25,
+            25
+          ]
+        },
+        "b": {
+          "present": [
+            472,
+            472
+          ],
+          "absent": [
+            28,
+            28
+          ]
+        },
+        "op": {
+          "present": [
+            476,
+            476
+          ],
+          "absent": [
+            24,
+            24
+          ]
+        }
+      }
+    },
+    "seconds": 10.0
+  },
+  {
+    "target": "pricing",
+    "seed": 0,
+    "experiments": 308,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 354,
+      "score": 0.708,
+      "mismatches_by_category": {
+        "null": 145,
+        "status": 1
+      },
+      "mismatches_by_family": {
+        "output": 145,
+        "unexplained_rejection": 1
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 66,
+          "total": 125,
+          "score": 0.528
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 60,
+          "total": 75,
+          "score": 0.8
+        },
+        "valid_typical": {
+          "matched": 103,
+          "total": 175,
+          "score": 0.5886
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            338,
+            484
+          ],
+          "absent": [
+            16,
+            16
+          ]
+        },
+        "coupon": {
+          "present": [
+            147,
+            293
+          ],
+          "absent": [
+            207,
+            207
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            209,
+            301
+          ],
+          "absent": [
+            145,
+            199
+          ]
+        },
+        "quantity": {
+          "present": [
+            340,
+            486
+          ],
+          "absent": [
+            14,
+            14
+          ]
+        }
+      }
+    },
+    "seconds": 35.5
+  },
+  {
+    "target": "calculator",
+    "seed": 1,
+    "experiments": 286,
+    "confirmed": 18,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            474,
+            474
+          ],
+          "absent": [
+            26,
+            26
+          ]
+        },
+        "b": {
+          "present": [
+            470,
+            470
+          ],
+          "absent": [
+            30,
+            30
+          ]
+        },
+        "op": {
+          "present": [
+            477,
+            477
+          ],
+          "absent": [
+            23,
+            23
+          ]
+        }
+      }
+    },
+    "seconds": 23.6
+  },
+  {
+    "target": "pricing",
+    "seed": 1,
+    "experiments": 308,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 320,
+      "score": 0.64,
+      "mismatches_by_category": {
+        "null": 180
+      },
+      "mismatches_by_family": {
+        "output": 180
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 47,
+          "total": 125,
+          "score": 0.376
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 58,
+          "total": 75,
+          "score": 0.7733
+        },
+        "valid_typical": {
+          "matched": 90,
+          "total": 175,
+          "score": 0.5143
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            307,
+            487
+          ],
+          "absent": [
+            13,
+            13
+          ]
+        },
+        "coupon": {
+          "present": [
+            118,
+            298
+          ],
+          "absent": [
+            202,
+            202
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            208,
+            322
+          ],
+          "absent": [
+            112,
+            178
+          ]
+        },
+        "quantity": {
+          "present": [
+            307,
+            487
+          ],
+          "absent": [
+            13,
+            13
+          ]
+        }
+      }
+    },
+    "seconds": 34.0
+  },
+  {
+    "target": "calculator",
+    "seed": 2,
+    "experiments": 206,
+    "confirmed": 19,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            483,
+            483
+          ],
+          "absent": [
+            17,
+            17
+          ]
+        },
+        "b": {
+          "present": [
+            469,
+            469
+          ],
+          "absent": [
+            31,
+            31
+          ]
+        },
+        "op": {
+          "present": [
+            473,
+            473
+          ],
+          "absent": [
+            27,
+            27
+          ]
+        }
+      }
+    },
+    "seconds": 9.8
+  },
+  {
+    "target": "pricing",
+    "seed": 2,
+    "experiments": 277,
+    "confirmed": 21,
+    "compatibility": {
+      "total": 500,
+      "matched": 336,
+      "score": 0.672,
+      "mismatches_by_category": {
+        "null": 164
+      },
+      "mismatches_by_family": {
+        "output": 164
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 74,
+          "total": 125,
+          "score": 0.592
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 52,
+          "total": 75,
+          "score": 0.6933
+        },
+        "valid_typical": {
+          "matched": 85,
+          "total": 175,
+          "score": 0.4857
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            322,
+            486
+          ],
+          "absent": [
+            14,
+            14
+          ]
+        },
+        "coupon": {
+          "present": [
+            158,
+            322
+          ],
+          "absent": [
+            178,
+            178
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            216,
+            311
+          ],
+          "absent": [
+            120,
+            189
+          ]
+        },
+        "quantity": {
+          "present": [
+            325,
+            489
+          ],
+          "absent": [
+            11,
+            11
+          ]
+        }
+      }
+    },
+    "seconds": 30.2
+  },
+  {
+    "target": "calculator",
+    "seed": 3,
+    "experiments": 240,
+    "confirmed": 19,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            473,
+            473
+          ],
+          "absent": [
+            27,
+            27
+          ]
+        },
+        "b": {
+          "present": [
+            470,
+            470
+          ],
+          "absent": [
+            30,
+            30
+          ]
+        },
+        "op": {
+          "present": [
+            446,
+            446
+          ],
+          "absent": [
+            54,
+            54
+          ]
+        }
+      }
+    },
+    "seconds": 13.3
+  },
+  {
+    "target": "pricing",
+    "seed": 3,
+    "experiments": 314,
+    "confirmed": 19,
+    "compatibility": {
+      "total": 500,
+      "matched": 305,
+      "score": 0.61,
+      "mismatches_by_category": {
+        "null": 195
+      },
+      "mismatches_by_family": {
+        "output": 195
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 40,
+          "total": 125,
+          "score": 0.32
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 51,
+          "total": 75,
+          "score": 0.68
+        },
+        "valid_typical": {
+          "matched": 89,
+          "total": 175,
+          "score": 0.5086
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            290,
+            485
+          ],
+          "absent": [
+            15,
+            15
+          ]
+        },
+        "coupon": {
+          "present": [
+            117,
+            312
+          ],
+          "absent": [
+            188,
+            188
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            191,
+            301
+          ],
+          "absent": [
+            114,
+            199
+          ]
+        },
+        "quantity": {
+          "present": [
+            294,
+            489
+          ],
+          "absent": [
+            11,
+            11
+          ]
+        }
+      }
+    },
+    "seconds": 32.6
+  },
+  {
+    "target": "calculator",
+    "seed": 4,
+    "experiments": 241,
+    "confirmed": 19,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            475,
+            475
+          ],
+          "absent": [
+            25,
+            25
+          ]
+        },
+        "b": {
+          "present": [
+            476,
+            476
+          ],
+          "absent": [
+            24,
+            24
+          ]
+        },
+        "op": {
+          "present": [
+            470,
+            470
+          ],
+          "absent": [
+            30,
+            30
+          ]
+        }
+      }
+    },
+    "seconds": 12.1
+  },
+  {
+    "target": "pricing",
+    "seed": 4,
+    "experiments": 304,
+    "confirmed": 19,
+    "compatibility": {
+      "total": 500,
+      "matched": 270,
+      "score": 0.54,
+      "mismatches_by_category": {
+        "null": 199,
+        "status": 25,
+        "message": 6
+      },
+      "mismatches_by_family": {
+        "output": 199,
+        "unexplained_rejection": 25,
+        "type": 4,
+        "range": 1,
+        "required": 1
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 24,
+          "total": 125,
+          "score": 0.192
+        },
+        "invalid_multi": {
+          "matched": 44,
+          "total": 50,
+          "score": 0.88
+        },
+        "invalid_single": {
+          "matched": 63,
+          "total": 75,
+          "score": 0.84
+        },
+        "type_variant": {
+          "matched": 52,
+          "total": 75,
+          "score": 0.6933
+        },
+        "valid_typical": {
+          "matched": 87,
+          "total": 175,
+          "score": 0.4971
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            264,
+            493
+          ],
+          "absent": [
+            6,
+            7
+          ]
+        },
+        "coupon": {
+          "present": [
+            94,
+            324
+          ],
+          "absent": [
+            176,
+            176
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            190,
+            328
+          ],
+          "absent": [
+            80,
+            172
+          ]
+        },
+        "quantity": {
+          "present": [
+            257,
+            487
+          ],
+          "absent": [
+            13,
+            13
+          ]
+        }
+      }
+    },
+    "seconds": 12.5
+  },
+  {
+    "target": "calculator",
+    "seed": 5,
+    "experiments": 257,
+    "confirmed": 18,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            473,
+            473
+          ],
+          "absent": [
+            27,
+            27
+          ]
+        },
+        "b": {
+          "present": [
+            480,
+            480
+          ],
+          "absent": [
+            20,
+            20
+          ]
+        },
+        "op": {
+          "present": [
+            467,
+            467
+          ],
+          "absent": [
+            33,
+            33
+          ]
+        }
+      }
+    },
+    "seconds": 14.6
+  },
+  {
+    "target": "pricing",
+    "seed": 5,
+    "experiments": 339,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 285,
+      "score": 0.57,
+      "mismatches_by_category": {
+        "null": 193,
+        "status": 22
+      },
+      "mismatches_by_family": {
+        "output": 193,
+        "unexplained_rejection": 22
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 30,
+          "total": 125,
+          "score": 0.24
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 64,
+          "total": 75,
+          "score": 0.8533
+        },
+        "type_variant": {
+          "matched": 55,
+          "total": 75,
+          "score": 0.7333
+        },
+        "valid_typical": {
+          "matched": 86,
+          "total": 175,
+          "score": 0.4914
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            273,
+            488
+          ],
+          "absent": [
+            12,
+            12
+          ]
+        },
+        "coupon": {
+          "present": [
+            99,
+            314
+          ],
+          "absent": [
+            186,
+            186
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            202,
+            327
+          ],
+          "absent": [
+            83,
+            173
+          ]
+        },
+        "quantity": {
+          "present": [
+            280,
+            495
+          ],
+          "absent": [
+            5,
+            5
+          ]
+        }
+      }
+    },
+    "seconds": 17.0
+  },
+  {
+    "target": "calculator",
+    "seed": 6,
+    "experiments": 231,
+    "confirmed": 19,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            473,
+            473
+          ],
+          "absent": [
+            27,
+            27
+          ]
+        },
+        "b": {
+          "present": [
+            477,
+            477
+          ],
+          "absent": [
+            23,
+            23
+          ]
+        },
+        "op": {
+          "present": [
+            450,
+            450
+          ],
+          "absent": [
+            50,
+            50
+          ]
+        }
+      }
+    },
+    "seconds": 14.3
+  },
+  {
+    "target": "pricing",
+    "seed": 6,
+    "experiments": 321,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 283,
+      "score": 0.566,
+      "mismatches_by_category": {
+        "null": 190,
+        "status": 24,
+        "message": 3
+      },
+      "mismatches_by_family": {
+        "output": 189,
+        "unexplained_rejection": 24,
+        "threshold": 1,
+        "required": 1,
+        "type": 1,
+        "lookup": 1
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 35,
+          "total": 125,
+          "score": 0.28
+        },
+        "invalid_multi": {
+          "matched": 47,
+          "total": 50,
+          "score": 0.94
+        },
+        "invalid_single": {
+          "matched": 66,
+          "total": 75,
+          "score": 0.88
+        },
+        "type_variant": {
+          "matched": 54,
+          "total": 75,
+          "score": 0.72
+        },
+        "valid_typical": {
+          "matched": 81,
+          "total": 175,
+          "score": 0.4629
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            270,
+            486
+          ],
+          "absent": [
+            13,
+            14
+          ]
+        },
+        "coupon": {
+          "present": [
+            104,
+            321
+          ],
+          "absent": [
+            179,
+            179
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            206,
+            339
+          ],
+          "absent": [
+            77,
+            161
+          ]
+        },
+        "quantity": {
+          "present": [
+            275,
+            492
+          ],
+          "absent": [
+            8,
+            8
+          ]
+        }
+      }
+    },
+    "seconds": 14.6
+  },
+  {
+    "target": "calculator",
+    "seed": 7,
+    "experiments": 310,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            470,
+            470
+          ],
+          "absent": [
+            30,
+            30
+          ]
+        },
+        "b": {
+          "present": [
+            474,
+            474
+          ],
+          "absent": [
+            26,
+            26
+          ]
+        },
+        "op": {
+          "present": [
+            454,
+            454
+          ],
+          "absent": [
+            46,
+            46
+          ]
+        }
+      }
+    },
+    "seconds": 56.3
+  },
+  {
+    "target": "pricing",
+    "seed": 7,
+    "experiments": 316,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 261,
+      "score": 0.522,
+      "mismatches_by_category": {
+        "null": 170,
+        "status": 46,
+        "message": 23
+      },
+      "mismatches_by_family": {
+        "output": 170,
+        "unexplained_rejection": 46,
+        "type": 17,
+        "range": 5,
+        "lookup": 1
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 32,
+          "total": 125,
+          "score": 0.256
+        },
+        "invalid_multi": {
+          "matched": 27,
+          "total": 50,
+          "score": 0.54
+        },
+        "invalid_single": {
+          "matched": 61,
+          "total": 75,
+          "score": 0.8133
+        },
+        "type_variant": {
+          "matched": 57,
+          "total": 75,
+          "score": 0.76
+        },
+        "valid_typical": {
+          "matched": 84,
+          "total": 175,
+          "score": 0.48
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            252,
+            488
+          ],
+          "absent": [
+            9,
+            12
+          ]
+        },
+        "coupon": {
+          "present": [
+            74,
+            313
+          ],
+          "absent": [
+            187,
+            187
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            161,
+            303
+          ],
+          "absent": [
+            100,
+            197
+          ]
+        },
+        "quantity": {
+          "present": [
+            258,
+            495
+          ],
+          "absent": [
+            3,
+            5
+          ]
+        }
+      }
+    },
+    "seconds": 15.6
+  },
+  {
+    "target": "calculator",
+    "seed": 8,
+    "experiments": 251,
+    "confirmed": 18,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            472,
+            472
+          ],
+          "absent": [
+            28,
+            28
+          ]
+        },
+        "b": {
+          "present": [
+            477,
+            477
+          ],
+          "absent": [
+            23,
+            23
+          ]
+        },
+        "op": {
+          "present": [
+            473,
+            473
+          ],
+          "absent": [
+            27,
+            27
+          ]
+        }
+      }
+    },
+    "seconds": 14.0
+  },
+  {
+    "target": "pricing",
+    "seed": 8,
+    "experiments": 289,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 317,
+      "score": 0.634,
+      "mismatches_by_category": {
+        "null": 183
+      },
+      "mismatches_by_family": {
+        "output": 183
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 61,
+          "total": 125,
+          "score": 0.488
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 54,
+          "total": 75,
+          "score": 0.72
+        },
+        "valid_typical": {
+          "matched": 77,
+          "total": 175,
+          "score": 0.44
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            315,
+            498
+          ],
+          "absent": [
+            2,
+            2
+          ]
+        },
+        "coupon": {
+          "present": [
+            146,
+            329
+          ],
+          "absent": [
+            171,
+            171
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            213,
+            328
+          ],
+          "absent": [
+            104,
+            172
+          ]
+        },
+        "quantity": {
+          "present": [
+            308,
+            491
+          ],
+          "absent": [
+            9,
+            9
+          ]
+        }
+      }
+    },
+    "seconds": 32.4
+  },
+  {
+    "target": "calculator",
+    "seed": 9,
+    "experiments": 283,
+    "confirmed": 19,
+    "compatibility": {
+      "total": 500,
+      "matched": 500,
+      "score": 1.0,
+      "mismatches_by_category": {},
+      "mismatches_by_family": {},
+      "by_stratum": {
+        "boundary": {
+          "matched": 125,
+          "total": 125,
+          "score": 1.0
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "valid_typical": {
+          "matched": 175,
+          "total": 175,
+          "score": 1.0
+        }
+      },
+      "by_field_presence": {
+        "a": {
+          "present": [
+            478,
+            478
+          ],
+          "absent": [
+            22,
+            22
+          ]
+        },
+        "b": {
+          "present": [
+            474,
+            474
+          ],
+          "absent": [
+            26,
+            26
+          ]
+        },
+        "op": {
+          "present": [
+            474,
+            474
+          ],
+          "absent": [
+            26,
+            26
+          ]
+        }
+      }
+    },
+    "seconds": 38.8
+  },
+  {
+    "target": "pricing",
+    "seed": 9,
+    "experiments": 305,
+    "confirmed": 20,
+    "compatibility": {
+      "total": 500,
+      "matched": 329,
+      "score": 0.658,
+      "mismatches_by_category": {
+        "null": 169,
+        "status": 2
+      },
+      "mismatches_by_family": {
+        "output": 169,
+        "unexplained_rejection": 2
+      },
+      "by_stratum": {
+        "boundary": {
+          "matched": 69,
+          "total": 125,
+          "score": 0.552
+        },
+        "invalid_multi": {
+          "matched": 50,
+          "total": 50,
+          "score": 1.0
+        },
+        "invalid_single": {
+          "matched": 75,
+          "total": 75,
+          "score": 1.0
+        },
+        "type_variant": {
+          "matched": 50,
+          "total": 75,
+          "score": 0.6667
+        },
+        "valid_typical": {
+          "matched": 85,
+          "total": 175,
+          "score": 0.4857
+        }
+      },
+      "by_field_presence": {
+        "base_price": {
+          "present": [
+            324,
+            495
+          ],
+          "absent": [
+            5,
+            5
+          ]
+        },
+        "coupon": {
+          "present": [
+            147,
+            318
+          ],
+          "absent": [
+            182,
+            182
+          ]
+        },
+        "customer_tier": {
+          "present": [
+            219,
+            320
+          ],
+          "absent": [
+            110,
+            180
+          ]
+        },
+        "quantity": {
+          "present": [
+            325,
+            496
+          ],
+          "absent": [
+            4,
+            4
+          ]
+        }
+      }
+    },
+    "seconds": 33.8
+  }
+]

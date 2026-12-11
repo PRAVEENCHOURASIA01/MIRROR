@@ -1,4 +1,4 @@
-.PHONY: test test-slow lint typecheck contracts check targets
+.PHONY: test test-slow lint typecheck contracts check targets demo
 export PYTHONPATH := backend:.
 
 test:
@@ -21,3 +21,6 @@ check: lint typecheck contracts test
 
 targets:
 	scripts/run_targets.sh $(SEED)
+
+demo:
+	scripts/demo.sh $(ARGS)

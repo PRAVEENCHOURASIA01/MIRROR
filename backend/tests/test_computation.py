@@ -113,3 +113,7 @@ def test_scorers_give_measurements_their_fixed_score() -> None:
     for scorer in (InfoGainScorer(), HeuristicScorer()):
         best = scorer.best([state], ctx, {ADD.key: [measurement]})
         assert best is not None and best.candidate is measurement and best.score == 1.0
+
+
+def test_negative_zero_with_places_is_sent_unsigned() -> None:
+    assert value_outcome(Decimal("-0.00")) == value_outcome(Decimal("0.00")) == "value:0.00"

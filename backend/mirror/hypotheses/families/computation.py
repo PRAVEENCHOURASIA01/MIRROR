@@ -47,7 +47,7 @@ from mirror.hypotheses.families.base import (
     Hyp,
     template_for,
 )
-from mirror.jsonutil import canonical, dumps, loads
+from mirror.jsonutil import canonical, dumps, loads, wire
 from mirror.rules import (
     Agg,
     AssignBranch,
@@ -93,10 +93,10 @@ _AWKWARD = (Decimal("19.99"), Decimal("33.33"), Decimal("7.77"), Decimal("123.45
 
 
 def value_outcome(value: Any) -> str:
-    """A response value as it arrives over the wire: through a JSON round trip, so a
-    computed ``Decimal('-0')`` (sent as ``-0``, read back as the integer 0) compares
-    equal to what the target's response decodes to."""
-    return "value:" + canonical(loads(dumps(value)))
+    """A response value as it arrives over the wire (``jsonutil.wire``, then a JSON round
+    trip): a computed ``Decimal('-0.00')`` is sent as ``0.00``, and an integral ``-0`` as
+    ``0``, which decodes to the integer 0."""
+    return "value:" + canonical(loads(dumps(wire(value))))
 
 
 def output_of(obs: ObsView, key: str) -> str:

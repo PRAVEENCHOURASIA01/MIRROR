@@ -156,6 +156,7 @@ class DiffResult(SQLModel, table=True):
     target_outcome: dict[str, Any] = _json()
     replica_outcome: dict[str, Any] = _json()
     match: bool
-    category: str | None = None
+    category: str | None = None  # primary mismatch category
     rule_family: str | None = None
+    mismatches: list[Any] = _json(list)  # every mismatch: {category, path, target, replica}
     created_at: datetime = Field(default_factory=utcnow)

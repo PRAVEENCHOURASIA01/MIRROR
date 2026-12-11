@@ -295,3 +295,18 @@ class Repository:
         with self._session() as s:
             s.add_all(results)
             s.commit()
+
+    def specs(self, run_id: str) -> Sequence[SpecVersion]:
+        with self._session() as s:
+            return s.exec(
+                select(SpecVersion)
+                .where(SpecVersion.run_id == run_id)
+                .order_by(col(SpecVersion.version))
+            ).all()
+
+    def diff_results(self, spec_id: str, test_set: str | None = None) -> Sequence[DiffResult]:
+        with self._session() as s:
+            query = select(DiffResult).where(DiffResult.spec_id == spec_id)
+            if test_set is not None:
+                query = query.where(DiffResult.test_set == test_set)
+            return s.exec(query).all()

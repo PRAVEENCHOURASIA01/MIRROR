@@ -48,6 +48,20 @@ def dumps(value: JSON) -> str:
     raise TypeError(f"cannot JSON-encode {type(value).__name__}")
 
 
+def wire(value: JSON) -> JSON:
+    """``value`` as MIRROR writes it on the wire: zeros carry no sign (``-0.00`` is sent
+    as ``0.00``). JSON gives a negative zero no meaning and common encoders (the
+    reference targets' among them) drop the sign, so the replica does too, and
+    predictions are compared in this form. Everything else is unchanged."""
+    if isinstance(value, Decimal):
+        return abs(value) if value.is_zero() else value
+    if isinstance(value, dict):
+        return {k: wire(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [wire(v) for v in value]
+    return value
+
+
 def canonical(value: JSON) -> str:
     """Key-order-independent form for equality checks; numbers keep their exact text."""
     if isinstance(value, dict):

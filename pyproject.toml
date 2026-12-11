@@ -46,7 +46,7 @@ explicit_package_bases = true
 
 [tool.importlinter]
 root_packages = ["mirror", "targets", "evaluation"]
-include_external_packages = false
+include_external_packages = true
 
 [[tool.importlinter.contracts]]
 name = "MIRROR must not import targets or evaluation (data-leakage prevention)"
@@ -65,3 +65,13 @@ name = "Rule language is self-contained (the replica will depend on it alone)"
 type = "forbidden"
 source_modules = ["mirror.rules"]
 forbidden_modules = ["mirror.client", "mirror.storage", "mirror.loop", "mirror.config"]
+
+[[tool.importlinter.contracts]]
+name = "Replica runs from a spec alone (rules, jsonutil, errors only)"
+type = "forbidden"
+source_modules = ["mirror.replica.app"]
+forbidden_modules = [
+    "mirror.behaviors", "mirror.client", "mirror.config", "mirror.difftest",
+    "mirror.experiment", "mirror.hypotheses", "mirror.loop", "mirror.reasoning",
+    "mirror.spec", "mirror.storage", "mirror.surface", "httpx", "sqlmodel",
+]
