@@ -5,6 +5,10 @@ description = "Black-box behavior discovery and replication engine"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "fastapi",
+    "httpx>=0.29.0",
+    "pydantic-settings>=2.16.4",
+    "sqlmodel>=0.0.50",
+    "structlog>=26.1.0",
     "uvicorn[standard]",
 ]
 
@@ -53,3 +57,9 @@ name = "Targets are standalone: no imports of mirror or evaluation"
 type = "forbidden"
 source_modules = ["targets"]
 forbidden_modules = ["mirror", "evaluation"]
+
+[[tool.importlinter.contracts]]
+name = "Rule language is self-contained (the replica will depend on it alone)"
+type = "forbidden"
+source_modules = ["mirror.rules"]
+forbidden_modules = ["mirror.client", "mirror.storage", "mirror.loop", "mirror.config"]
