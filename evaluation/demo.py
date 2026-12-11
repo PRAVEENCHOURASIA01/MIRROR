@@ -1,7 +1,9 @@
 """End-to-end acceptance demo (SPEC §8), with no LLM API keys.
 
-For each target: start it (a separate process, reached only over HTTP) → run discovery
-with the deterministic provider (observations stored in SQLite) → build the spec → start
+For each target: start it (a separate process, reached only over HTTP) → run the
+refinement loop with the deterministic provider (discovery in iterations, spec rebuilt
+and checked against MIRROR's own validation inputs each time; everything stored in
+SQLite) → take the final spec → start
 the replica in the sandbox → run differential tests on the held-out set → print the
 compatibility report.
 
@@ -33,11 +35,11 @@ from mirror.experiment.scoring import InfoGainScorer
 from mirror.hypotheses.families import default_families
 from mirror.jsonutil import dumps
 from mirror.logging import configure_logging
-from mirror.loop.driver import Discovery, DiscoveryConfig
+from mirror.loop.budget import Budgets
 from mirror.loop.executor import ExperimentExecutor
+from mirror.loop.refine import Refinement
 from mirror.reasoning import DeterministicProvider
 from mirror.replica.sandbox import UNSANDBOXED_WARNING, choose_mode, collect_pairs
-from mirror.spec import build_spec
 from mirror.storage import Repository, make_engine
 from mirror.surface import load_surface
 
@@ -63,8 +65,9 @@ def run_target(
             seed=seed,
         )  # fmt: skip
         families = default_families()
+        budgets = Budgets(experiments=budget)
         with BlackBoxClient(url, Redactor(set(), set())) as client:
-            report = Discovery(
+            result = Refinement(
                 repo,
                 ExperimentExecutor(repo, client, target),
                 endpoint,
@@ -72,17 +75,29 @@ def run_target(
                 DeterministicProvider(families),
                 InfoGainScorer(),
                 families,
-                DiscoveryConfig(budget=budget),
+                budgets,
+                target=target,
+                seed=seed,
             ).run()
+        report, spec = result.report, result.spec
+        assert report is not None and spec is not None
         confirmed = sum(b.status == "confirmed" for b in report.behaviors)
+        for it in result.iterations:
+            v = it.validation
+            score = f"{v['matched']}/{v['total']}" if v else "n/a"
+            print(
+                f"[{target}] iteration {it.iteration}: {it.experiments} target requests, "
+                f"spec v{it.spec_version}, validation agreement {score}",
+                flush=True,
+            )
         print(
-            f"[{target}] discovery: {report.experiments} experiments stored, "
-            f"{confirmed} behaviors confirmed ({report.stop_reason})",
+            f"[{target}] refinement stopped: {result.stop_reason}; {report.experiments} "
+            f"target requests ({budgets.validation_size} of them validation inputs), "
+            f"{confirmed} behaviors confirmed",
             flush=True,
         )
-        spec = build_spec(target, run.id, endpoint, report.behaviors)
         spec_json = spec.model_dump(mode="python")
-        version = repo.save_spec(run.id, spec_json)
+        version = repo.specs(run.id)[-1]
         spec_path = tdir / "spec.json"
         spec_path.write_text(dumps(spec_json))
         print(f"[{target}] spec v{version.version} written to {spec_path}", flush=True)
@@ -104,6 +119,9 @@ def run_target(
         "target": target,
         "seed": seed,
         "experiments": report.experiments,
+        "iterations": len(result.iterations),
+        "stop_reason": result.stop_reason,
+        "validation": result.iterations[-1].validation if result.iterations else None,
         "confirmed": confirmed,
         "compatibility": compat.to_json(),
         "seconds": round(time.perf_counter() - started, 1),

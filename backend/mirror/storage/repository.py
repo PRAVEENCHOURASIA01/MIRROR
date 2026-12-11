@@ -281,6 +281,11 @@ class Repository:
             s.commit()
         return call
 
+    def llm_calls(self, run_id: str) -> Sequence[LLMCall]:
+        with self._session() as s:
+            stmt = select(LLMCall).where(LLMCall.run_id == run_id).order_by(col(LLMCall.created_at))
+            return s.exec(stmt).all()
+
     def save_spec(self, run_id: str, spec: dict[str, Any]) -> SpecVersion:
         with self._session() as s:
             last = s.exec(

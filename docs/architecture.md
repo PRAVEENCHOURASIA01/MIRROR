@@ -255,6 +255,8 @@ class ReasoningProvider(Protocol):
 
 Anthropic provider: official `anthropic` SDK, model ID from `MIRROR_ANTHROPIC_MODEL`, structured output via a JSON schema generated from the Pydantic rule union, the rule-language docs as a cached system prompt, context bounded to `BehaviorSummary` + top-K observations (K configurable, chosen by surprise and boundary proximity). Each call writes an `llm_calls` row. A run's token budget is checked *before* each call; exceeding it disables the provider for the rest of the run (logged decision), not an exception. Price table lives in config, not code.
 
+**As built in Phase 6:** see `docs/refinement_loop.md`. The deterministic provider still proposes everything. The LLM is an *assistant*: it is consulted only when the deterministic search has stalled, and only for the spec's unresolved behaviors. Structured output is a forced tool call rather than a JSON-schema response format. A token-budget refusal disables the LLM (logged), and the loop then stops at the end of the iteration with reason `token budget exhausted`, as SPEC §5 lists it. `ProposalResult` has no `suggest_experiments` yet.
+
 ### 4.5 Database schema (SQLite via SQLModel)
 
 ```mermaid

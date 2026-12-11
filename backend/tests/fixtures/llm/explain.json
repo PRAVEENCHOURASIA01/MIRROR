@@ -1,0 +1,10 @@
+{
+  "id": "msg_fixture_explain",
+  "type": "message",
+  "role": "assistant",
+  "model": "test-model",
+  "content": [{"type": "text", "text": "The replica rounds half-even where the target appears to round half-up. Unsure: only one example."}],
+  "stop_reason": "end_turn",
+  "stop_sequence": null,
+  "usage": {"input_tokens": 300, "output_tokens": 30, "cache_creation_input_tokens": 0, "cache_read_input_tokens": 4100}
+}

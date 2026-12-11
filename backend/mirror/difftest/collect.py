@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 import time
 from pathlib import Path
-from typing import Any
+from typing import Any, Protocol
 
 import httpx
 
@@ -26,7 +26,13 @@ TRACE_HEADER = "x-mirror-trace"  # duplicated from mirror.replica.app (no import
 ERROR_HEADER = "x-mirror-replica-error"
 
 
-def _send(client: httpx.Client, base: str, case: dict[str, Any]) -> dict[str, Any]:
+class Requester(Protocol):
+    """An HTTP client: ``httpx.Client``, or an in-process test client for an ASGI app."""
+
+    def request(self, method: str, url: str, *, content: bytes, headers: dict[str, str]) -> Any: ...
+
+
+def send_case(client: Requester, base: str, case: dict[str, Any]) -> dict[str, Any]:
     url = base.rstrip("/") + case["path"]
     try:
         resp = client.request(
@@ -61,8 +67,8 @@ def collect(
             out.append(
                 {
                     **case,
-                    "target": _send(client, target_url, case),
-                    "replica": _send(client, replica_url, case),
+                    "target": send_case(client, target_url, case),
+                    "replica": send_case(client, replica_url, case),
                 }
             )
     return out

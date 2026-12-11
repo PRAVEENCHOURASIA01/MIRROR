@@ -1,0 +1,78 @@
+{
+  "id": "msg_fixture_propose_mixed",
+  "type": "message",
+  "role": "assistant",
+  "model": "test-model",
+  "content": [
+    {
+      "type": "tool_use",
+      "id": "toolu_fixture_1",
+      "name": "propose_rules",
+      "input": {
+        "rules": [
+          {
+            "kind": "range",
+            "field": "a",
+            "max": "1000",
+            "error": {
+              "status": 422,
+              "body": {
+                "error": "out_of_range",
+                "field": "${field}"
+              }
+            }
+          },
+          {
+            "kind": "range",
+            "field": "a",
+            "max": "999.99",
+            "max_inclusive": false,
+            "error": {
+              "status": 422,
+              "body": {
+                "error": "out_of_range",
+                "field": "${field}"
+              }
+            }
+          },
+          {
+            "kind": "regex_match",
+            "field": "a",
+            "pattern": "^[0-9]+$"
+          },
+          {
+            "kind": "range",
+            "field": "a",
+            "max": "not a number",
+            "error": {
+              "status": 422,
+              "body": {}
+            }
+          },
+          {
+            "kind": "range",
+            "field": "a",
+            "max": "999.99",
+            "exclusive_max": true,
+            "error": {
+              "status": 422,
+              "body": {
+                "error": "out_of_range",
+                "field": "${field}"
+              }
+            }
+          }
+        ],
+        "rationale": "Rejections start between 999 and 1001."
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "usage": {
+    "input_tokens": 812,
+    "output_tokens": 233,
+    "cache_creation_input_tokens": 4100,
+    "cache_read_input_tokens": 0
+  }
+}

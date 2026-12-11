@@ -20,6 +20,10 @@ dev = [
     "ruff",
     "mypy",
     "import-linter",
+    {include-group = "llm"},
+]
+llm = [
+    "anthropic>=2.20.0",
 ]
 
 [tool.uv]
@@ -75,3 +79,10 @@ forbidden_modules = [
     "mirror.experiment", "mirror.hypotheses", "mirror.loop", "mirror.reasoning",
     "mirror.spec", "mirror.storage", "mirror.surface", "httpx", "sqlmodel",
 ]
+
+[[tool.importlinter.contracts]]
+name = "No LLM dependency in the core: only the optional provider imports the SDK"
+type = "forbidden"
+source_modules = ["mirror"]
+forbidden_modules = ["anthropic"]
+ignore_imports = ["mirror.reasoning.anthropic -> anthropic"]

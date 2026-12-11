@@ -351,6 +351,11 @@ EndpointRules.model_rebuild()
 _RULE_ADAPTER: TypeAdapter[Any] = TypeAdapter(Rule)
 
 
+def rule_json_schema() -> dict[str, Any]:
+    """JSON Schema of one rule (the discriminated union), e.g. for an LLM prompt."""
+    return _RULE_ADAPTER.json_schema()
+
+
 def parse_rule(data: Any) -> Any:
     """Validate untrusted rule JSON (e.g. from an LLM). Never repairs: raises instead."""
     try:

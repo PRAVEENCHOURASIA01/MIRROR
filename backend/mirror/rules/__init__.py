@@ -32,6 +32,7 @@ from mirror.rules.model import (
     endpoint_to_json,
     parse_endpoint,
     parse_rule,
+    rule_json_schema,
     rule_to_json,
 )
 from mirror.rules.numeric import RoundingMode, round_decimal
@@ -75,5 +76,6 @@ __all__ = [
     "parse_endpoint",
     "parse_rule",
     "round_decimal",
+    "rule_json_schema",
     "rule_to_json",
 ]

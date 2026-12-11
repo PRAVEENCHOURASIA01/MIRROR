@@ -1,9 +1,19 @@
 """Discovery driver: experiment → observe → check → propose → select, for one endpoint.
 
-This is the minimal deterministic loop Phase 4 needs in order to run families against a
-real target. Phase 6 wraps it with spec rebuilding, the replica, budgets for tokens, and
-the full set of stopping conditions. Everything here is rebuilt from the database on
-start, so an interrupted run resumes by simply running again.
+``run()`` runs to a stop. The refinement loop (``mirror.loop.refine``) instead calls
+``start()`` once and ``advance(limit)`` per iteration, keeping the in-memory state
+between iterations. Everything here is rebuilt from the database on start, so an
+interrupted run resumes by simply running again.
+
+Observations with category ``validation`` are MIRROR's own validation set for the
+replica. They are never evidence for hypotheses (see ``mirror.loop.validation``).
+
+An optional *assistant* provider (the LLM) is consulted through ``assist(keys)``, which
+the refinement loop calls only once the deterministic search has stalled, with the
+spec's unresolved behaviors (every deterministic hypothesis refuted, and no other
+behavior covering the output). It asks again only when a behavior's evidence changed. Its proposals
+are validated, smoke-tested against the family, stored with source ``llm:<name>``, and
+then judged by exactly the same deterministic checks as any other hypothesis.
 """
 
 from __future__ import annotations
@@ -16,7 +26,7 @@ from mirror.client import Exchange, RequestSpec
 from mirror.experiment.scoring import Scored, Scorer
 from mirror.hypotheses.context import DiscoveryContext, ObsView
 from mirror.hypotheses.core import ACCEPT, Delta, Verdict, match
-from mirror.hypotheses.families.base import Candidate, Family, Hyp
+from mirror.hypotheses.families.base import Candidate, Family, Hyp, make_hyp
 from mirror.hypotheses.families.computation import output_of
 from mirror.hypotheses.families.relational import PrecedenceFamily
 from mirror.hypotheses.knowledge import COMPUTATION, update_knowledge
@@ -32,7 +42,7 @@ from mirror.hypotheses.lifecycle import (
 from mirror.jsonutil import JSON
 from mirror.logging import get_logger
 from mirror.loop.executor import ExperimentExecutor
-from mirror.reasoning.base import ReasoningProvider
+from mirror.reasoning.base import ReasoningProvider, RejectedProposal
 from mirror.rules import NoConstraint, rule_to_json
 from mirror.storage import Repository
 from mirror.storage.models import Hypothesis
@@ -89,18 +99,25 @@ class Discovery:
         scorer: Scorer,
         families: dict[str, Family],
         config: DiscoveryConfig | None = None,
+        assistant: ReasoningProvider | None = None,
     ) -> None:
         self.repo, self.executor, self.endpoint = repo, executor, endpoint
         self.run_id, self.provider, self.scorer = run_id, provider, scorer
         self.families, self.config = families, config or DiscoveryConfig()
+        self.assistant = assistant
         self.ctx = DiscoveryContext(endpoint)
         self.states = {b.key: BehaviorState(b, families[b.family]) for b in behaviors_for(endpoint)}
         self._evidence_seen: dict[str, tuple[str, ...]] = {}
+        self._assisted: dict[str, tuple[str, ...]] = {}  # behavior -> evidence the LLM saw
+        self.used = 0
+        self._started = False
 
     # --------------------------------------------------------------------- state
 
     def _rebuild(self) -> None:
         for obs in self.repo.observations(self.run_id):
+            if obs.category == "validation":
+                continue
             body = obs.request.get("json")
             if isinstance(body, dict) and obs.path == self.endpoint.path:
                 exp_seq = len(self.ctx.observations) + 1
@@ -179,6 +196,64 @@ class Discovery:
                 log.warning("proposal rejected", behavior=state.behavior.key, error=rejected.error)
             absorb(state, result.accepted, self.run_id, self.provider.name)
         check(state, self.ctx)
+
+    def assist(self, keys: list[str]) -> int:
+        """Ask the assistant about these behaviors (the spec's unresolved ones). A behavior
+        is asked again only when its evidence has changed since the last ask. Returns how
+        many hypotheses were admitted; they are judged in the following rounds."""
+        if self.assistant is None:
+            return 0
+        admitted = 0
+        for key in keys:
+            state = self.states.get(key)
+            if state is None or state.status != "unresolved":
+                continue
+            seen = tuple(o.id for o in state.family.evidence(self.ctx, state.behavior))
+            if self._assisted.get(key) == seen:
+                continue
+            self._assisted[key] = seen
+            admitted += self._assist(state)
+        self._persist()
+        return admitted
+
+    def _assist(self, state: BehaviorState) -> int:
+        """Ask the assistant for hypotheses the deterministic space doesn't contain."""
+        assert self.assistant is not None
+        summary = state.family.summarize(self.ctx, state.behavior)
+        result = self.assistant.propose_hypotheses(summary)
+        admitted, rejected = [], list(result.rejected)
+        # Smoke-test on inputs the family itself reasons about: its own evidence.
+        probes = [o.delta for o in state.family.evidence(self.ctx, state.behavior)[:3]]
+        for rule in result.accepted:
+            # The family must be able to execute the rule's predictions; a rule kind it
+            # can't check is rejected here rather than crashing a later round.
+            trial = make_hyp(self.run_id, state.behavior, rule, self.assistant.name)
+            try:
+                for probe in probes:
+                    state.family.predict(self.ctx, state.behavior, trial, probe)
+            except Exception as exc:
+                rejected.append(
+                    RejectedProposal(
+                        rule_to_json(rule), f"not checkable by {state.family.name}: {exc}"
+                    )
+                )
+                continue
+            admitted.append(rule)
+        absorb(state, admitted, self.run_id, self.assistant.name)
+        check(state, self.ctx)
+        for r in rejected:
+            log.warning("assistant proposal rejected", behavior=state.behavior.key, error=r.error)
+        self.repo.add_decision(
+            self.run_id,
+            "assistant_proposals",
+            f"{len(admitted)} admitted, {len(rejected)} rejected for {state.behavior.key}",
+            {
+                "behavior": state.behavior.key,
+                "admitted": [rule_to_json(r) for r in admitted],
+                "rejected": [{"raw": r.raw, "error": r.error} for r in rejected],
+            },
+        )
+        return len(admitted)
 
     def _witnesses(self) -> dict[str, tuple[Any, str]]:
         out: dict[str, tuple[Any, str]] = {}
@@ -290,19 +365,38 @@ class Discovery:
     # --------------------------------------------------------------------- run
 
     def run(self) -> DiscoveryReport:
+        stop = self.start() or self.advance(self.config.budget)
+        self.repo.add_decision(self.run_id, "discovery_stopped", stop, {"experiments": self.used})
+        return self.report(stop)
+
+    def start(self) -> str | None:
+        """Rebuild from the database and make sure the baseline exists. Returns a stop
+        reason if discovery cannot proceed at all."""
         self._rebuild()
-        used = self.repo.count_observations(self.run_id)
+        self.used = self.repo.count_observations(self.run_id)
+        self._started = True
         if self.ctx.baseline_obs is None:
-            if used >= self.config.budget:
-                return self._report(used, "budget exhausted before baseline")
+            if self.used >= self.config.budget:
+                return "budget exhausted before baseline"
             self._execute(
                 Delta(()), behavior_key="baseline", category="baseline", reason="seed example"
             )
-            used += 1
+            self.used += 1
         baseline = self.ctx.baseline_obs
         assert baseline is not None
         if baseline.abstract != ACCEPT:
-            return self._report(used, f"seed example was not accepted (status {baseline.status})")
+            return f"seed example was not accepted (status {baseline.status})"
+        return None
+
+    def note_external(self, n: int) -> None:
+        """Count target requests made outside discovery (validation inputs)."""
+        self.used += n
+
+    def advance(self, limit: int) -> str:
+        """Run experiments until ``self.used`` reaches ``limit`` (total target requests
+        in this run) or nothing is worth an experiment. Returns why it stopped:
+        ``limit``, or the reason discovery itself is done."""
+        assert self._started, "call start() first"
         stop = "no experiment scores above epsilon"
         rounds = 0
         while True:
@@ -314,8 +408,8 @@ class Discovery:
                 self._persist()
             if scored is None:
                 break
-            if used >= self.config.budget:
-                stop = "experiment budget exhausted"
+            if self.used >= limit:
+                stop = "limit" if limit < self.config.budget else "experiment budget exhausted"
                 break
             state = self.states[scored.behavior_key]
             self._execute(
@@ -329,13 +423,12 @@ class Discovery:
                 scorer=self.scorer.name,
                 reason=scored.reason,
             )
-            used += 1
+            self.used += 1
         self._persist()
-        self.repo.add_decision(self.run_id, "discovery_stopped", stop, {"experiments": used})
-        return self._report(used, stop)
+        return stop
 
-    def _report(self, used: int, stop: str) -> DiscoveryReport:
-        report = DiscoveryReport(self.run_id, used, stop)
+    def report(self, stop: str) -> DiscoveryReport:
+        report = DiscoveryReport(self.run_id, self.used, stop)
         for state in self.states.values():
             survivors = state.survivors()
             rule: JSON = None
