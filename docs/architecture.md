@@ -179,6 +179,8 @@ backend/mirror/
 ```
 Changes: `behaviors/` (P5 needs a home), `strategies/` (P4: makes "only selection differs" structural, not a promise).
 
+**As built in Phase 7:** `strategies/` holds the `random` and `boundary` selectors and `NullScorer`; `mirror_heuristic` and `mirror_ig` are the two scorers. A selector replaces only the driver's choice of request; inference runs unchanged, and `Discovery.final_inference` gives every strategy the same final inference pass. See `docs/benchmark.md`.
+
 ### 4.2 Data flow
 
 ```mermaid

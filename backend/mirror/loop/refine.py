@@ -48,6 +48,7 @@ from mirror.replica.app import create_app
 from mirror.spec import Spec, build_spec
 from mirror.storage import Repository
 from mirror.storage.models import Observation
+from mirror.strategies.base import Selector
 from mirror.surface import EndpointSurface
 
 log = get_logger(__name__)
@@ -104,6 +105,7 @@ class Refinement:
         assistant: ReasoningProvider | None = None,
         ledger: TokenLedger | None = None,
         normalizations: tuple[Normalization, ...] = (),
+        selector: Selector | None = None,
     ) -> None:
         self.repo, self.executor, self.endpoint = repo, executor, endpoint
         self.run_id, self.budgets, self.target, self.seed = run_id, budgets, target, seed
@@ -118,6 +120,7 @@ class Refinement:
             families,
             DiscoveryConfig(budget=budgets.experiments, epsilon=epsilon),
             assistant=assistant,
+            selector=selector,
         )
 
     # ------------------------------------------------------------------ helpers
@@ -282,6 +285,19 @@ class Refinement:
 
     def _stop(self, result: RefinementResult, reason: str, discovery_stop: str) -> RefinementResult:
         result.stop_reason = reason
+        if self.discovery.ctx.baseline_obs is not None and not reason.startswith(
+            stops.STOP_NO_BASELINE
+        ):
+            self.discovery.final_inference()
+            result.report = self.discovery.report(discovery_stop or reason)
+            result.spec = build_spec(self.target, self.run_id, self.endpoint,
+                                     result.report.behaviors)  # fmt: skip
+            version = self.repo.save_spec(self.run_id, result.spec.model_dump(mode="python"))
+            self._decide(
+                "final_inference",
+                f"inference over all {self.discovery.used} observations; spec v{version.version}",
+                {"version": version.version, "spec_id": version.id},
+            )
         if result.report is None:
             result.report = self.discovery.report(discovery_stop or reason)
         self._decide(

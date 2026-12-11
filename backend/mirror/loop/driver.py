@@ -46,6 +46,7 @@ from mirror.reasoning.base import ReasoningProvider, RejectedProposal
 from mirror.rules import NoConstraint, rule_to_json
 from mirror.storage import Repository
 from mirror.storage.models import Hypothesis
+from mirror.strategies.base import NullScorer, Selector
 from mirror.surface import EndpointSurface
 
 log = get_logger(__name__)
@@ -55,6 +56,7 @@ _GATES = {
     "range_max": ("type",),
     "lookup": ("type",),
 }
+STRATEGY_DONE = "selection strategy has nothing more to try"
 _WITNESS_ORDER = ("type", "required", "lookup", "range_min", "range_max")
 
 
@@ -100,8 +102,10 @@ class Discovery:
         families: dict[str, Family],
         config: DiscoveryConfig | None = None,
         assistant: ReasoningProvider | None = None,
+        selector: Selector | None = None,
     ) -> None:
         self.repo, self.executor, self.endpoint = repo, executor, endpoint
+        self.selector = selector
         self.run_id, self.provider, self.scorer = run_id, provider, scorer
         self.families, self.config = families, config or DiscoveryConfig()
         self.assistant = assistant
@@ -388,6 +392,19 @@ class Discovery:
             return f"seed example was not accepted (status {baseline.status})"
         return None
 
+    def final_inference(self) -> None:
+        """One inference round with no selection, so every behavior (computation
+        included) is inferred from every observation so far. Selection strategies gate
+        *when* behaviors are investigated; this pass makes the final inference the same
+        for all of them, whatever stopped the run (decision P4)."""
+        saved = self.scorer
+        self.scorer = NullScorer()
+        try:
+            self._round()
+        finally:
+            self.scorer = saved
+        self._persist()
+
     def note_external(self, n: int) -> None:
         """Count target requests made outside discovery (validation inputs)."""
         self.used += n
@@ -406,6 +423,25 @@ class Discovery:
                 # Hypotheses in the DB are a record for the dashboard; on resume they are
                 # recomputed from observations, so persisting every round isn't needed.
                 self._persist()
+            if self.selector is not None:
+                # A baseline strategy picks the request; the round above was inference only.
+                if self.used >= limit:
+                    stop = "limit" if limit < self.config.budget else "experiment budget exhausted"
+                    break
+                chosen = self.selector.next(self.ctx)
+                if chosen is None:
+                    stop = STRATEGY_DONE
+                    break
+                delta, reason = chosen
+                self._execute(
+                    delta,
+                    behavior_key=None,
+                    category=f"strategy:{self.selector.name}",
+                    scorer=self.selector.name,
+                    reason=reason,
+                )
+                self.used += 1
+                continue
             if scored is None:
                 break
             if self.used >= limit:

@@ -1,4 +1,4 @@
-.PHONY: test test-slow lint typecheck contracts check targets demo
+.PHONY: test test-slow lint typecheck contracts check targets demo benchmark
 export PYTHONPATH := backend:.
 
 test:
@@ -24,3 +24,6 @@ targets:
 
 demo:
 	scripts/demo.sh $(ARGS)
+
+benchmark:
+	PYTHONPATH=$(PYTHONPATH) uv run python -m evaluation.benchmark $(ARGS)

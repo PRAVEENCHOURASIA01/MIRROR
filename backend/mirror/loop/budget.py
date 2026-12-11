@@ -31,6 +31,7 @@ STOP_COMPATIBILITY = "target compatibility reached on the validation set"
 STOP_NOTHING_TO_LEARN = "no experiment scores above epsilon"
 STOP_ITERATIONS = "maximum iterations reached"
 STOP_NO_BASELINE = "seed example unusable"
+STOP_STRATEGY_DONE = "selection strategy has nothing more to try"  # driver.STRATEGY_DONE
 
 
 @dataclass(frozen=True)
