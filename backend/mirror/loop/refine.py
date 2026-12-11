@@ -22,6 +22,7 @@ artefact.
 
 from __future__ import annotations
 
+import threading
 from collections.abc import Sequence
 from dataclasses import dataclass, field
 from decimal import Decimal
@@ -106,6 +107,7 @@ class Refinement:
         ledger: TokenLedger | None = None,
         normalizations: tuple[Normalization, ...] = (),
         selector: Selector | None = None,
+        cancel: threading.Event | None = None,
     ) -> None:
         self.repo, self.executor, self.endpoint = repo, executor, endpoint
         self.run_id, self.budgets, self.target, self.seed = run_id, budgets, target, seed
@@ -121,7 +123,9 @@ class Refinement:
             DiscoveryConfig(budget=budgets.experiments, epsilon=epsilon),
             assistant=assistant,
             selector=selector,
+            cancel=cancel,
         )
+        self.cancel = cancel
 
     # ------------------------------------------------------------------ helpers
 
@@ -265,6 +269,8 @@ class Refinement:
         self, discovery_stop: str, compat: Compatibility | None, admitted: int
     ) -> str | None:
         b = self.budgets
+        if self.cancel is not None and self.cancel.is_set():
+            return stops.STOP_CANCELLED
         if self.ledger is not None and self.ledger.refused:
             return stops.STOP_TOKENS
         if (

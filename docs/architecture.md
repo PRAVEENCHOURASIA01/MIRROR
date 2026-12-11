@@ -344,6 +344,13 @@ All JSON, all under `/api`.
 
 Runs execute in a background thread inside the API process (single-user tool; no queue — rule 9). Frontend polls every 2 s.
 
+**As built in Phase 8:** see `docs/dashboard.md`. Endpoints as above, plus:
+- `GET /meta` (strategies, providers, whether an LLM key is configured);
+- `GET /runs/{id}/specs` (versions with diff totals);
+- `GET /runs/{id}/llm_calls`.
+
+`GET /runs/{id}/timeline` (columnar hypothesis lifecycles for the 3D replay). `/hypotheses` without `behavior_key` returns per-behavior summaries only; with it, that behavior's hypotheses, capped (a full listing was 29 MB on a pricing run). Targets come from `config/targets.json` and must be loopback. Stop is a cancel event checked between experiments; resume reruns the loop on the same run id; runs left `running` by a restart become `interrupted`.
+
 ---
 
 ## 7. Evaluation method (Phase 7)

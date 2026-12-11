@@ -18,6 +18,7 @@ then judged by exactly the same deterministic checks as any other hypothesis.
 
 from __future__ import annotations
 
+import threading
 from dataclasses import dataclass, field
 from typing import Any
 
@@ -57,6 +58,7 @@ _GATES = {
     "lookup": ("type",),
 }
 STRATEGY_DONE = "selection strategy has nothing more to try"
+CANCELLED = "stopped by the user"
 _WITNESS_ORDER = ("type", "required", "lookup", "range_min", "range_max")
 
 
@@ -103,9 +105,11 @@ class Discovery:
         config: DiscoveryConfig | None = None,
         assistant: ReasoningProvider | None = None,
         selector: Selector | None = None,
+        cancel: threading.Event | None = None,
     ) -> None:
         self.repo, self.executor, self.endpoint = repo, executor, endpoint
         self.selector = selector
+        self.cancel = cancel
         self.run_id, self.provider, self.scorer = run_id, provider, scorer
         self.families, self.config = families, config or DiscoveryConfig()
         self.assistant = assistant
@@ -417,6 +421,9 @@ class Discovery:
         stop = "no experiment scores above epsilon"
         rounds = 0
         while True:
+            if self.cancel is not None and self.cancel.is_set():
+                stop = CANCELLED
+                break
             scored = self._round()
             rounds += 1
             if rounds % 20 == 0:

@@ -1,4 +1,4 @@
-.PHONY: test test-slow lint typecheck contracts check targets demo benchmark
+.PHONY: test test-slow lint typecheck contracts check targets demo benchmark frontend frontend-check dashboard dashboard-api
 export PYTHONPATH := backend:.
 
 test:
@@ -27,3 +27,15 @@ demo:
 
 benchmark:
 	PYTHONPATH=$(PYTHONPATH) uv run python -m evaluation.benchmark $(ARGS)
+
+frontend:
+	cd frontend && npm ci && npm run build
+
+frontend-check:
+	cd frontend && npm run typecheck && npm test
+
+# API on :8000, serving the built frontend at http://127.0.0.1:8000
+dashboard: frontend dashboard-api
+
+dashboard-api:
+	uv run uvicorn mirror.api.app:app --app-dir backend --host 127.0.0.1 --port 8000

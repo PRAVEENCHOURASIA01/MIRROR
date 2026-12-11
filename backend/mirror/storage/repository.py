@@ -9,7 +9,8 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any
 
-from sqlalchemy import Engine, func
+from sqlalchemy import Engine, case, func
+from sqlalchemy import select as sa_select
 from sqlalchemy.dialects.sqlite import insert as sqlite_insert
 from sqlmodel import Session, col, select
 
@@ -256,6 +257,37 @@ class Repository:
                 stmt = stmt.where(Hypothesis.behavior_key == behavior_key)
             return s.exec(stmt.order_by(col(Hypothesis.created_at))).all()
 
+    def hypothesis_counts(self, run_id: str) -> list[tuple[str, str, str, int]]:
+        """``(behavior_key, status, source, count)`` rows, status ``superseded`` for a
+        superseded hypothesis. Counted in SQL so summaries don't load every hypothesis
+        (a lookup family can hold ~10k)."""
+        status = case(
+            (col(Hypothesis.superseded_by).is_not(None), "superseded"), else_=Hypothesis.status
+        )
+        with self._session() as s:
+            rows = s.exec(
+                select(Hypothesis.behavior_key, status, Hypothesis.source, func.count())
+                .where(Hypothesis.run_id == run_id)
+                .group_by(Hypothesis.behavior_key, status, Hypothesis.source)
+            ).all()
+        return [(k, str(st), src, int(n)) for k, st, src, n in rows]
+
+    def hypothesis_lifecycle(self, run_id: str) -> list[dict[str, Any]]:
+        """Per hypothesis: id, behavior_key, status, source, superseded, created_at and
+        contradicting observation ids; everything the replay needs, without the rule
+        JSON, which is most of a hypothesis row's size."""
+        h = Hypothesis.__table__  # type: ignore[attr-defined]
+        stmt = (
+            sa_select(
+                h.c.behavior_key, h.c.status, h.c.source, h.c.superseded_by,
+                h.c.created_at, h.c.contradicting_observation_ids,
+            )
+            .where(h.c.run_id == run_id)
+            .order_by(h.c.created_at, h.c.id)
+        )  # fmt: skip
+        with self._engine.connect() as conn:
+            return [dict(row._mapping) for row in conn.execute(stmt)]
+
     # -------------------------------------------------------------- decisions, etc.
 
     def add_decision(
@@ -300,6 +332,10 @@ class Repository:
         with self._session() as s:
             s.add_all(results)
             s.commit()
+
+    def get_spec(self, spec_id: str) -> SpecVersion | None:
+        with self._session() as s:
+            return s.get(SpecVersion, spec_id)
 
     def specs(self, run_id: str) -> Sequence[SpecVersion]:
         with self._session() as s:

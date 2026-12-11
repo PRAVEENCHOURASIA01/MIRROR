@@ -14,6 +14,8 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_prefix="MIRROR_", env_file=".env", extra="ignore")
 
     db_path: Path = Path("mirror.db")
+    targets_path: Path = Path("config/targets.json")
+    frontend_dist: Path = Path("frontend/dist")  # served by the API when it exists
     provider: Literal["deterministic", "anthropic"] = "deterministic"
     # Model IDs live only in config (standing rule 3). No default on purpose.
     anthropic_model: str | None = None

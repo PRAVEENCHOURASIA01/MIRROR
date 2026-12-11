@@ -31,6 +31,7 @@ STOP_COMPATIBILITY = "target compatibility reached on the validation set"
 STOP_NOTHING_TO_LEARN = "no experiment scores above epsilon"
 STOP_ITERATIONS = "maximum iterations reached"
 STOP_NO_BASELINE = "seed example unusable"
+STOP_CANCELLED = "stopped by the user"  # driver.CANCELLED
 STOP_STRATEGY_DONE = "selection strategy has nothing more to try"  # driver.STRATEGY_DONE
 
 
@@ -61,8 +62,16 @@ class Budgets:
             "max_iterations": self.max_iterations,
             "experiments_per_iteration": self.experiments_per_iteration,
             "validation_size": self.validation_size,
-            "target_compatibility": self.target_compatibility,
+            # Stored JSON holds exact numbers only (mirror.jsonutil): no floats.
+            "target_compatibility": None
+            if self.target_compatibility is None
+            else Decimal(repr(self.target_compatibility)),
         }
+
+    @classmethod
+    def from_json(cls, data: dict[str, Any]) -> Budgets:
+        tc = data.get("target_compatibility")
+        return cls(**{**data, "target_compatibility": None if tc is None else float(tc)})
 
 
 @dataclass(frozen=True)

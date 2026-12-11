@@ -1,0 +1,7 @@
+{
+  "comment": "Targets the dashboard may run against. Local services you own only: the loader refuses any host but localhost/127.0.0.1/::1. Start the reference targets with `make targets`.",
+  "targets": [
+    {"name": "calculator", "base_url": "http://127.0.0.1:8101", "surface": "surfaces/calculator.json"},
+    {"name": "pricing", "base_url": "http://127.0.0.1:8102", "surface": "surfaces/pricing.json"}
+  ]
+}
