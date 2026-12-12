@@ -345,7 +345,8 @@ def formula_library(fields: list[str]) -> list[tuple[str, Any, str | None]]:
 
 
 class FormulaFamily(Family):
-    """A numeric response key as arithmetic over numeric request fields, then rounding."""
+    """A numeric response key as arithmetic over numeric request fields, then rounding,
+    or a constant."""
 
     name = "formula"
     importance = 1.0
@@ -377,6 +378,7 @@ class FormulaFamily(Family):
     def facts(self, ctx: DiscoveryContext, behavior: Behavior) -> dict[str, Any]:
         assert behavior.field is not None
         places: set[int | None] = set()
+        seen: dict[str, Any] = {}
         zero_sigs: set[str] = set()
         divisors = numeric_fields(ctx)
         for o in self.evidence(ctx, behavior):
@@ -384,18 +386,30 @@ class FormulaFamily(Family):
                 v = o.body.get(behavior.field)
                 if v is not None:
                     places.add(places_of(v))
+                    seen.setdefault(canonical(v), v)
             elif (sig := _rejected_sig(o.abstract)) is not None:
                 req = request_of(ctx, o)
                 if any(_is_zero(req.get(f)) for f in divisors):
                     zero_sigs.add(sig)
         fixed = sorted(p for p in places if p is not None) if len(places) == 1 else []
-        return {"fields": divisors, "places": fixed, "zero_sigs": sorted(zero_sigs)}
+        # A constant is proposed only while every accepted response agrees on one value
+        # (a fixed fee, a static mock answer); a varying key would refute it at once.
+        constants = list(seen.values()) if len(seen) == 1 else []
+        return {
+            "fields": divisors,
+            "places": fixed,
+            "zero_sigs": sorted(zero_sigs),
+            "constants": constants,
+        }
 
     def propose(self, summary: BehaviorSummary) -> list[Any]:
         key = summary.field
         assert key is not None
         roundings = rounding_variants(summary.facts["places"])
-        rules: list[Any] = []
+        rules: list[Any] = [
+            Conjunction(rules=(Formula(output=key, expr=Num(value=Decimal(str(v)))),))
+            for v in summary.facts.get("constants", [])
+        ]
         for _, expr, divisor in formula_library(summary.facts["fields"]):
             if divisor is None:
                 for r in roundings:

@@ -34,7 +34,7 @@ FRAGMENTED_THRESHOLDS = 5
 FAMILY_LIMITS: dict[str, str] = {
     "formula": (
         "The formula library covers each numeric field alone and pairs of fields "
-        "(x+y, x-y, x*y, x/y, mod, min, max) with optional rounding. It has no "
+        "(x+y, x-y, x*y, x/y, mod, min, max) with optional rounding, or a constant. It has no "
         "field * constant, no sums of three or more fields, and nothing piecewise."
     ),
     "factor": (

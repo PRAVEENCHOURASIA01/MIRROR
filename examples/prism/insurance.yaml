@@ -1,0 +1,55 @@
+# The answer key for examples/prism/README.md. MIRROR never reads this file.
+# Same request rules as the OPA example (examples/opa/policy.rego), written as an OpenAPI
+# schema, with two deliberate differences: age must be an integer, and term_years adds
+# an exclusive lower bound.
+openapi: 3.1.0
+info:
+  title: Insurance quote API (MIRROR example)
+  version: 1.0.0
+paths:
+  /quote:
+    post:
+      operationId: createQuote
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [age, coverage, plan]
+              properties:
+                age:
+                  type: integer
+                  minimum: 18
+                  maximum: 75
+                coverage:
+                  type: number
+                  minimum: 10000
+                  maximum: 1000000
+                plan:
+                  type: string
+                  enum: [basic, plus, premium]
+                smoker:
+                  type: string
+                  enum: ["yes", "no"]
+                  default: "no"
+                term_years:
+                  type: integer
+                  exclusiveMinimum: 0
+                  maximum: 40
+      responses:
+        "200":
+          description: A quote. Prism answers with this example whatever the input.
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [quote_id, premium, currency]
+                properties:
+                  quote_id: {type: string}
+                  premium: {type: number}
+                  currency: {type: string}
+              example:
+                quote_id: Q-1001
+                premium: 700
+                currency: EUR

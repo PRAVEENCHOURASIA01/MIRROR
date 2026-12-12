@@ -1,6 +1,6 @@
 # Benchmark (Phase 7)
 
-The full tables are in `evaluation/results/phase7_benchmark/summary.md`, generated with the per-run data in `results.json`. Every number below is copied from there: 160 runs, code fingerprint `474a96767f44`.
+The full tables are in `evaluation/results/phase7_benchmark/summary.md`, generated with the per-run data in `results.json`. Every number below is copied from there: 160 runs, code fingerprint `617d9b581b9e`.
 
 ```bash
 make benchmark ARGS="--seeds 0-9 --budgets 150,400 --workers 4"
@@ -34,7 +34,7 @@ Paired by seed, `mirror_ig` beats every baseline on held-out agreement on **10 o
 
 **Where MIRROR doesn't win: pricing at budget 150.** At 150 requests, no strategy has learned how pricing computes `final_price`. `valid_typical` agreement is 0% for `mirror_ig`, 0% for boundary and 8% for `mirror_heuristic`. Most of the held-out set consists of valid orders, so all strategies are capped near 22%. Within that cap, MIRROR spent its budget on validation rules: 100% on both range families and on `type`, against boundary's 50%, 75% and 50%. It hadn't yet reached the `customer_tier` lookup (lookup accuracy 30% vs boundary's 70%). Boundary's round-robin over fields reaches the tier names from the generic vocabulary early, so it loses fewer held-out cases to lookup mismatches (0.7 per run, against 80.8 for MIRROR). The two effects cancel. The rule accuracy column shows MIRROR learned more at 150 (71.7% vs 51.7%). On pricing, the held-out set doesn't reward most of what it learned until the price computation is known.
 
-**Budget 400.** `mirror_ig` stops on its own, at 251.8 (calculator) and 308.0 (pricing) requests on average, when nothing scores above ε. It confirms every behavior the evaluation scores, with no wrong rules. Boundary stops at 202.6 and 211.7 when its schedule is exhausted. It finds the validation edges: 100% edge coverage on calculator. But it never runs the experiments that pin down computation, so formula accuracy is 0% on calculator and `valid_typical` agreement is 1%. Random spends the whole budget and covers few edges: 15.0% and 28.1%.
+**Budget 400.** `mirror_ig` stops on its own, at 252.1 (calculator) and 309.2 (pricing) requests on average, when nothing scores above ε. It confirms every behavior the evaluation scores, with no wrong rules. Boundary stops at 202.6 and 211.7 when its schedule is exhausted. It finds the validation edges: 100% edge coverage on calculator. But it never runs the experiments that pin down computation, so formula accuracy is 0% on calculator and `valid_typical` agreement is 1%. Random spends the whole budget and covers few edges: 15.0% and 28.1%.
 
 **Pricing's 61.2% ceiling** is the coupon gap from Phase 5 and the `coupon` lookup. At 400, the remaining mismatches are almost all `output` (178.7 per run, the `applied_coupon` echo and coupon pricing) plus 12.0 `unexplained_rejection`. Rule accuracy is still 100% because coupon behaviors are scored as expected gaps, reported separately and outside the accuracy figure.
 

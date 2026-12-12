@@ -9,7 +9,7 @@ from mirror.behaviors.model import Behavior
 from mirror.experiment.scoring import HeuristicScorer, InfoGainScorer
 from mirror.hypotheses.context import DiscoveryContext
 from mirror.hypotheses.core import ACCEPT, Delta
-from mirror.hypotheses.families.base import Candidate
+from mirror.hypotheses.families.base import BehaviorSummary, Candidate
 from mirror.hypotheses.families.computation import (
     FormulaFamily,
     _bands,
@@ -31,6 +31,10 @@ def _ctx(*rows: tuple[dict[str, object], dict[str, object]]) -> DiscoveryContext
     for i, (request, body) in enumerate(rows, start=1):
         ctx.add(f"o{i}", i, {**ctx.baseline, **request}, 200, body)
     return ctx
+
+
+def _summary(behavior: Behavior, facts: dict[str, object]) -> BehaviorSummary:
+    return BehaviorSummary(behavior.key, behavior.family, behavior.field, (), {}, facts)
 
 
 def _formula(op: str, places: int = 2) -> Conjunction:
@@ -117,3 +121,21 @@ def test_scorers_give_measurements_their_fixed_score() -> None:
 
 def test_negative_zero_with_places_is_sent_unsigned() -> None:
     assert value_outcome(Decimal("-0.00")) == value_outcome(Decimal("0.00")) == "value:0.00"
+
+
+def test_a_constant_numeric_output_is_proposed_and_survives() -> None:
+    # A fixed fee: result is 700 whatever a and b are (seen on Prism's static answers).
+    family = FormulaFamily()
+    ctx = _ctx(({"a": 1}, {"op": "add", "result": 700}), ({"b": 9}, {"op": "add", "result": 700}))
+    facts = family.facts(ctx, ADD)
+    assert facts["constants"] == [700]
+    rules = family.propose(_summary(ADD, facts))
+    state = BehaviorState(ADD, family)
+    absorb(state, rules, "run", "test")
+    check(state, ctx)
+    survivors = [h.rule.rules[0].expr for h in state.survivors()]
+    assert len(survivors) == 1 and survivors[0].kind == "num" and survivors[0].value == 700
+
+    # Once two values are seen, no constant is proposed.
+    ctx = _ctx(({"a": 1}, {"op": "add", "result": 4}), ({"a": 2}, {"op": "add", "result": 5}))
+    assert family.facts(ctx, ADD)["constants"] == []

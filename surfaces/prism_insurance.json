@@ -1,0 +1,24 @@
+{
+  "target": "prism_insurance",
+  "endpoints": [
+    {
+      "method": "POST",
+      "path": "/quote",
+      "request_fields": [
+        {"name": "age", "nominal_type": "number"},
+        {"name": "coverage", "nominal_type": "number"},
+        {"name": "plan", "nominal_type": "string"},
+        {"name": "smoker", "nominal_type": "string"},
+        {"name": "term_years", "nominal_type": "number"}
+      ],
+      "response_fields": [
+        {"name": "quote_id", "nominal_type": "string"},
+        {"name": "premium", "nominal_type": "number"},
+        {"name": "currency", "nominal_type": "string"}
+      ],
+      "seed_examples": [
+        {"age": 35, "coverage": 250000, "plan": "basic", "smoker": "no", "term_years": 20}
+      ]
+    }
+  ]
+}

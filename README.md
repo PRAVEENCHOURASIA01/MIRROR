@@ -77,7 +77,7 @@ Rule discovery accuracy against the targets' ground truth, at budget 400:
 | pricing | 41.4% | 59.2% | 47.6% | **100.0%** |
 
 At budget 400, `mirror_ig` stops by itself, when no experiment is worth running: after
-251.8 requests on average on the calculator and 308.0 on pricing.
+252.1 requests on average on the calculator and 309.2 on pricing.
 
 **Where MIRROR does not win: pricing at budget 150.** Paired by seed, `mirror_ig` ties
 `boundary` (5 wins, 5 losses, +0.7%) and `mirror_heuristic` (6 wins, 4 losses, +0.0%).
@@ -232,10 +232,10 @@ make mirror ARGS="mcp"                   # the same tools for a coding agent, ov
 ```
 
 `doctor` refuses non-local targets and checks the target is reachable, deterministic and
-reports errors with error statuses. See [`docs/tools.md`](docs/tools.md). Two worked
-examples on real open-source engines, with their failures:
-[OpenFisca](examples/openfisca/README.md) and
-[Open Policy Agent](examples/opa/README.md).
+reports errors with error statuses. See [`docs/tools.md`](docs/tools.md). Three worked
+examples on real open-source servers, with their failures:
+[OpenFisca](examples/openfisca/README.md),
+[Open Policy Agent](examples/opa/README.md) and [Prism](examples/prism/README.md).
 
 Configuration is environment-only; see [`.env.example`](.env.example). The default
 provider is `deterministic`. To try the LLM assistant, set `MIRROR_PROVIDER=anthropic`,
@@ -266,10 +266,11 @@ More detail on each, written as interview-style Q&A:
 
 ## Limitations
 
-- **Two synthetic targets, two real engines.** The rule families were designed around
-  the synthetic targets. On OpenFisca and OPA (`examples/`) validation rules mostly
-  came out right and computations did not (formulas beyond two fields, marginal scales,
-  lists of errors).
+- **Two synthetic targets, three real servers.** The rule families were designed around
+  the synthetic targets. On OpenFisca, OPA and Prism (`examples/`) validation rules
+  mostly came out right (on Prism, every schema constraint) and computations did not:
+  formulas beyond two fields, marginal scales, and error bodies that list every
+  violation.
 - **Coupons and other pattern-shaped values** are out of reach of the generic vocabulary.
   This is why pricing stops at 61%.
 - **Interactions** not modelled as a behavior are invisible. Behaviors are investigated
@@ -303,7 +304,7 @@ More detail on each, written as interview-style Q&A:
 | `frontend/` | the dashboard (React, TypeScript, three.js) |
 | `surfaces/` | what MIRROR is told about each target |
 | `backend/mirror/tools/` | doctor, explain, HAR import, CLI, MCP server |
-| `examples/` | MIRROR on OpenFisca and Open Policy Agent, with adapters and case studies |
+| `examples/` | MIRROR on OpenFisca, Open Policy Agent and Prism, with case studies |
 | `config/` | comparison normalizations and dashboard targets |
 | `docs/` | architecture and per-phase design notes |
 | `evaluation/results/` | committed benchmark and demo results |

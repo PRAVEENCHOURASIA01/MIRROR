@@ -20,6 +20,11 @@
       "name": "opa_insurance",
       "base_url": "http://127.0.0.1:9101",
       "surface": "surfaces/opa_insurance.json"
+    },
+    {
+      "name": "prism_insurance",
+      "base_url": "http://127.0.0.1:4010",
+      "surface": "surfaces/prism_insurance.json"
     }
   ]
 }
