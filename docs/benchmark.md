@@ -1,6 +1,6 @@
 # Benchmark (Phase 7)
 
-The full tables are in `evaluation/results/phase7_benchmark/summary.md`, generated with the per-run data in `results.json`. Every number below is copied from there: 160 runs, code fingerprint `617d9b581b9e`.
+The full tables are in `evaluation/results/phase7_benchmark/summary.md`, generated with the per-run data in `results.json`. Every number below is copied from there: 160 runs, code fingerprint `e0ea843710ef`.
 
 ```bash
 make benchmark ARGS="--seeds 0-9 --budgets 150,400 --workers 4"

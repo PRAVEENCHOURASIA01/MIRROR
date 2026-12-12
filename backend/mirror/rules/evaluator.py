@@ -7,7 +7,8 @@ Evaluation of one request, in fixed phases:
 3. **Validation.** For each field, checks run in the fixed order
    required -> type -> range -> lookup-unknown, stopping at the field's first failure.
    If several fields fail, ``Precedence`` picks the winner (unlisted fields follow, in
-   order of first appearance). Only the winning error is returned.
+   order of first appearance), or with ``combine="concat"`` merges the error lists of
+   every failing check, of every field, into one response.
 4. **Computation.** Inputs are loaded as variables (numbers and coerced numeric strings
    as ``Decimal``). Non-validation rules then run *in list order*: Lookup dispatch,
    Threshold, Tiered, Formula, Clamp, Rounding, Conjunction. A Threshold error branch
@@ -185,15 +186,70 @@ def _validate(endpoint: EndpointRules, inputs: dict[str, Any], trace: list[str])
         if isinstance(r, (RequiredField, TypeConstraint, NumericRange))
         or (isinstance(r, Lookup) and r.unknown is not None)
     ]
+    precedence = next((r for r in endpoint.rules if isinstance(r, Precedence)), None)
+    concat = precedence is not None and precedence.combine == "concat"
+    failures: list[Outcome] = []
     for field in _field_order(endpoint):
         mine = sorted((r for r in checks if r.field == field), key=lambda r: _CHECK_ORDER[r.kind])
+        type_failed = False
         for rule in mine:
+            if (
+                isinstance(rule, NumericRange)
+                and type_failed
+                and classify(inputs.get(field)) not in NUMERIC_KINDS
+            ):
+                continue  # concat only: a mistyped string is not range-checked as well
             if not _check(rule, inputs):
+                type_failed = type_failed or isinstance(rule, TypeConstraint)
                 error = rule.unknown if isinstance(rule, Lookup) else rule.error
                 assert error is not None
                 tag = f"validation:{field}:{rule.kind}"
-                return _render_error(error, field, inputs.get(field), (*trace, tag))
-    return None
+                failures.append(_render_error(error, field, inputs.get(field), (*trace, tag)))
+                if not concat:
+                    break  # a field reports its first failing check only
+        if failures and not concat:
+            return failures[0]
+    if not failures:
+        return None
+    assert precedence is not None
+    if precedence.required_first:  # stable: field order is kept within each group
+        failures.sort(key=lambda o: not any(t.endswith(":required") for t in o.trace))
+    return _combine(failures, precedence)
+
+
+def _combine(failures: list[Outcome], precedence: Precedence) -> Outcome:
+    """Merge several fields' errors (``combine="concat"``). If the errors do not share a
+    status and a list at ``list_path``, the first one is returned unchanged."""
+    first = failures[0]
+    if len(failures) == 1:
+        return first
+    items: list[Any] = []
+    for out in failures:
+        part = _at(out.body, precedence.list_path)
+        if out.status != first.status or not isinstance(part, list):
+            return first
+        items.extend(part)
+    if precedence.sort_items:
+        items.sort(key=canonical)
+    trace = tuple(t for t in first.trace if not t.startswith("validation:")) + tuple(
+        t for out in failures for t in out.trace if t.startswith("validation:")
+    )
+    return Outcome(first.status, _replace(first.body, precedence.list_path, items), trace)
+
+
+def _at(body: Any, path: tuple[str, ...]) -> Any:
+    for key in path:
+        if not isinstance(body, dict) or key not in body:
+            return None
+        body = body[key]
+    return body
+
+
+def _replace(body: Any, path: tuple[str, ...], value: Any) -> Any:
+    if not path:
+        return value
+    assert isinstance(body, dict)
+    return {**body, path[0]: _replace(body[path[0]], path[1:], value)}
 
 
 def _coerces(endpoint: EndpointRules, field: str) -> bool:

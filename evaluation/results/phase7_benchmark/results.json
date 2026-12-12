@@ -1,8 +1,8 @@
 {
  "meta": {
-  "code_fingerprint": "617d9b581b9e",
+  "code_fingerprint": "e0ea843710ef",
   "jobs": 160,
-  "total_wall_clock_s": 565.6,
+  "total_wall_clock_s": 568.7,
   "workers": 4,
   "llm": "not run: ANTHROPIC_API_KEY is not set."
  },
@@ -14,7 +14,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.31,
+   "wall_clock_s": 2.09,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -262,7 +262,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.32,
+   "wall_clock_s": 2.1,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -509,7 +509,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.38,
+   "wall_clock_s": 2.2,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -768,7 +768,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.37,
+   "wall_clock_s": 2.19,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -1016,7 +1016,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.28,
+   "wall_clock_s": 2.17,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -1288,7 +1288,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.2,
+   "wall_clock_s": 2.05,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -1547,7 +1547,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.77,
+   "wall_clock_s": 1.71,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -2079,7 +2079,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.27,
+   "wall_clock_s": 2.3,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -2327,7 +2327,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.94,
+   "wall_clock_s": 1.9,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -2598,7 +2598,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.48,
+   "wall_clock_s": 1.39,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -2850,7 +2850,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.56,
+   "wall_clock_s": 1.49,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -3102,7 +3102,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.48,
+   "wall_clock_s": 1.44,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -3365,7 +3365,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.47,
+   "wall_clock_s": 1.45,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -3616,7 +3616,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.49,
+   "wall_clock_s": 1.35,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -3893,7 +3893,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.53,
+   "wall_clock_s": 1.46,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -4158,7 +4158,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.57,
+   "wall_clock_s": 1.49,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -4422,7 +4422,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.6,
+   "wall_clock_s": 1.52,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -4697,7 +4697,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.77,
+   "wall_clock_s": 1.42,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -4949,7 +4949,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.7,
+   "wall_clock_s": 1.43,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -5225,7 +5225,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.04,
+   "wall_clock_s": 2.65,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -5483,7 +5483,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.81,
+   "wall_clock_s": 2.41,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -5737,7 +5737,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.04,
+   "wall_clock_s": 2.67,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -6005,7 +6005,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.62,
+   "wall_clock_s": 3.22,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -6262,7 +6262,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.13,
+   "wall_clock_s": 2.8,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -6528,7 +6528,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.63,
+   "wall_clock_s": 3.29,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -6787,7 +6787,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.67,
+   "wall_clock_s": 2.37,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -7044,7 +7044,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.33,
+   "wall_clock_s": 3.1,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -7313,7 +7313,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.56,
+   "wall_clock_s": 3.3,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -7572,7 +7572,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.93,
+   "wall_clock_s": 2.76,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -7841,7 +7841,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.75,
+   "wall_clock_s": 2.38,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -8106,7 +8106,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.2,
+   "wall_clock_s": 2.93,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -8370,7 +8370,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.65,
+   "wall_clock_s": 2.29,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -8645,7 +8645,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.91,
+   "wall_clock_s": 2.54,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -8909,7 +8909,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.54,
+   "wall_clock_s": 3.28,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -9185,7 +9185,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.41,
+   "wall_clock_s": 2.14,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -9448,7 +9448,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.61,
+   "wall_clock_s": 2.38,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -9711,7 +9711,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.6,
+   "wall_clock_s": 2.36,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -9987,7 +9987,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.57,
+   "wall_clock_s": 2.35,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -10251,7 +10251,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.72,
+   "wall_clock_s": 2.45,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -10525,7 +10525,7 @@
    "budget": 400,
    "experiments": 207,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 2.88,
+   "wall_clock_s": 2.95,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -10769,7 +10769,7 @@
    "budget": 400,
    "experiments": 211,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 2.95,
+   "wall_clock_s": 3.1,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -11012,7 +11012,7 @@
    "budget": 400,
    "experiments": 179,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 2.82,
+   "wall_clock_s": 2.96,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -11268,7 +11268,7 @@
    "budget": 400,
    "experiments": 219,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 3.26,
+   "wall_clock_s": 3.18,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -11512,7 +11512,7 @@
    "budget": 400,
    "experiments": 213,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 3.28,
+   "wall_clock_s": 3.19,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -11780,7 +11780,7 @@
    "budget": 400,
    "experiments": 221,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 3.28,
+   "wall_clock_s": 3.12,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -12035,7 +12035,7 @@
    "budget": 400,
    "experiments": 171,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 1.94,
+   "wall_clock_s": 1.97,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -12292,7 +12292,7 @@
    "budget": 400,
    "experiments": 207,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 2.39,
+   "wall_clock_s": 2.47,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -12561,7 +12561,7 @@
    "budget": 400,
    "experiments": 227,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 3.33,
+   "wall_clock_s": 3.46,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -12805,7 +12805,7 @@
    "budget": 400,
    "experiments": 171,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 2.21,
+   "wall_clock_s": 2.24,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -13074,7 +13074,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.75,
+   "wall_clock_s": 66.18,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -13326,7 +13326,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.05,
+   "wall_clock_s": 65.77,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -13578,7 +13578,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 62.43,
+   "wall_clock_s": 64.38,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -13841,7 +13841,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.49,
+   "wall_clock_s": 66.44,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -14092,7 +14092,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.95,
+   "wall_clock_s": 66.0,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -14369,7 +14369,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 65.03,
+   "wall_clock_s": 67.25,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -14634,7 +14634,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 64.72,
+   "wall_clock_s": 66.66,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -14898,7 +14898,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.36,
+   "wall_clock_s": 65.71,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -15173,7 +15173,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 64.97,
+   "wall_clock_s": 65.78,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -15425,7 +15425,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 64.16,
+   "wall_clock_s": 65.15,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -15701,7 +15701,7 @@
    "budget": 400,
    "experiments": 213,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 5.57,
+   "wall_clock_s": 5.71,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -15936,7 +15936,7 @@
    "budget": 400,
    "experiments": 286,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 16.09,
+   "wall_clock_s": 16.48,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -16171,7 +16171,7 @@
    "budget": 400,
    "experiments": 206,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 5.66,
+   "wall_clock_s": 5.8,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -16418,7 +16418,7 @@
    "budget": 400,
    "experiments": 240,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 8.29,
+   "wall_clock_s": 8.38,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -16653,7 +16653,7 @@
    "budget": 400,
    "experiments": 243,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 7.52,
+   "wall_clock_s": 7.74,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -16900,7 +16900,7 @@
    "budget": 400,
    "experiments": 257,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 9.42,
+   "wall_clock_s": 9.58,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -17135,7 +17135,7 @@
    "budget": 400,
    "experiments": 231,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 8.87,
+   "wall_clock_s": 8.9,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -17370,7 +17370,7 @@
    "budget": 400,
    "experiments": 310,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 35.38,
+   "wall_clock_s": 36.03,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -17617,7 +17617,7 @@
    "budget": 400,
    "experiments": 252,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 9.08,
+   "wall_clock_s": 9.28,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -17852,7 +17852,7 @@
    "budget": 400,
    "experiments": 283,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 24.19,
+   "wall_clock_s": 24.71,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -18099,7 +18099,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 15.27,
+   "wall_clock_s": 13.62,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -18364,7 +18364,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 18.32,
+   "wall_clock_s": 16.56,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -18628,7 +18628,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 14.03,
+   "wall_clock_s": 12.36,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -18902,7 +18902,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 16.02,
+   "wall_clock_s": 14.25,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -19166,7 +19166,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 18.47,
+   "wall_clock_s": 17.89,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -19442,7 +19442,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 7.05,
+   "wall_clock_s": 6.38,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -19706,7 +19706,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 12.88,
+   "wall_clock_s": 12.27,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -19968,7 +19968,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 13.43,
+   "wall_clock_s": 12.81,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -20244,7 +20244,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 7.2,
+   "wall_clock_s": 7.08,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -20508,7 +20508,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 12.82,
+   "wall_clock_s": 12.66,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -20782,7 +20782,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.03,
+   "wall_clock_s": 3.85,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -21068,7 +21068,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.98,
+   "wall_clock_s": 3.82,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -21354,7 +21354,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.74,
+   "wall_clock_s": 3.59,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -21639,7 +21639,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.29,
+   "wall_clock_s": 3.35,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -21913,7 +21913,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.43,
+   "wall_clock_s": 3.47,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -22187,7 +22187,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.06,
+   "wall_clock_s": 3.97,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -22471,7 +22471,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.18,
+   "wall_clock_s": 4.01,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -22759,7 +22759,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.87,
+   "wall_clock_s": 3.64,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -23045,7 +23045,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.91,
+   "wall_clock_s": 3.67,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -23329,7 +23329,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.24,
+   "wall_clock_s": 3.98,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -23614,7 +23614,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.61,
+   "wall_clock_s": 1.54,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -24207,7 +24207,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.44,
+   "wall_clock_s": 1.48,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -24496,7 +24496,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.51,
+   "wall_clock_s": 1.48,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -24787,7 +24787,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.71,
+   "wall_clock_s": 1.57,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -25063,7 +25063,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.68,
+   "wall_clock_s": 1.55,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -25366,7 +25366,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.62,
+   "wall_clock_s": 1.6,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -25655,7 +25655,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.61,
+   "wall_clock_s": 1.63,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -25956,7 +25956,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.51,
+   "wall_clock_s": 1.5,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -26244,7 +26244,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 1.52,
+   "wall_clock_s": 1.43,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -26532,7 +26532,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 9.76,
+   "wall_clock_s": 9.69,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -26816,7 +26816,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 9.89,
+   "wall_clock_s": 9.67,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -27101,7 +27101,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 9.79,
+   "wall_clock_s": 9.55,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -27385,7 +27385,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 9.18,
+   "wall_clock_s": 8.82,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -27657,7 +27657,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.14,
+   "wall_clock_s": 4.19,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -27928,7 +27928,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.4,
+   "wall_clock_s": 4.47,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -28210,7 +28210,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.43,
+   "wall_clock_s": 4.48,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -28494,7 +28494,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.4,
+   "wall_clock_s": 4.48,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -28776,7 +28776,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 9.3,
+   "wall_clock_s": 9.73,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -29057,7 +29057,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 9.46,
+   "wall_clock_s": 9.78,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -29341,7 +29341,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.27,
+   "wall_clock_s": 3.33,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -29629,7 +29629,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.54,
+   "wall_clock_s": 3.63,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -29930,7 +29930,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.87,
+   "wall_clock_s": 3.89,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -30219,7 +30219,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.44,
+   "wall_clock_s": 3.42,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -30496,7 +30496,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.44,
+   "wall_clock_s": 4.27,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -30771,7 +30771,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.84,
+   "wall_clock_s": 3.61,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -31361,7 +31361,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 2.97,
+   "wall_clock_s": 2.98,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -31661,7 +31661,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 3.26,
+   "wall_clock_s": 3.34,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -31946,7 +31946,7 @@
    "budget": 150,
    "experiments": 150,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 4.4,
+   "wall_clock_s": 4.34,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -32236,7 +32236,7 @@
    "budget": 400,
    "experiments": 210,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 5.23,
+   "wall_clock_s": 5.25,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -32521,7 +32521,7 @@
    "budget": 400,
    "experiments": 210,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 5.15,
+   "wall_clock_s": 5.22,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -32806,7 +32806,7 @@
    "budget": 400,
    "experiments": 210,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 4.9,
+   "wall_clock_s": 4.98,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -33090,7 +33090,7 @@
    "budget": 400,
    "experiments": 215,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 4.39,
+   "wall_clock_s": 4.55,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -33362,7 +33362,7 @@
    "budget": 400,
    "experiments": 219,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 4.59,
+   "wall_clock_s": 4.7,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -33634,7 +33634,7 @@
    "budget": 400,
    "experiments": 210,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 5.18,
+   "wall_clock_s": 5.34,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -33915,7 +33915,7 @@
    "budget": 400,
    "experiments": 210,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 5.29,
+   "wall_clock_s": 5.38,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -34201,7 +34201,7 @@
    "budget": 400,
    "experiments": 209,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 4.97,
+   "wall_clock_s": 5.21,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -34485,7 +34485,7 @@
    "budget": 400,
    "experiments": 210,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 4.98,
+   "wall_clock_s": 5.21,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -34768,7 +34768,7 @@
    "budget": 400,
    "experiments": 214,
    "stop_reason": "selection strategy has nothing more to try",
-   "wall_clock_s": 5.36,
+   "wall_clock_s": 5.58,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -35052,7 +35052,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.33,
+   "wall_clock_s": 65.22,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -35341,7 +35341,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 62.26,
+   "wall_clock_s": 63.64,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -35645,7 +35645,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.9,
+   "wall_clock_s": 64.42,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -35934,7 +35934,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 61.64,
+   "wall_clock_s": 62.69,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -36225,7 +36225,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 29.87,
+   "wall_clock_s": 30.08,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -36502,7 +36502,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 28.5,
+   "wall_clock_s": 28.71,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -36806,7 +36806,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 29.22,
+   "wall_clock_s": 29.24,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -37096,7 +37096,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 29.6,
+   "wall_clock_s": 29.11,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -37398,7 +37398,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 63.32,
+   "wall_clock_s": 63.88,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -37686,7 +37686,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 62.25,
+   "wall_clock_s": 62.9,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -37974,7 +37974,7 @@
    "budget": 400,
    "experiments": 308,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 24.22,
+   "wall_clock_s": 24.77,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -38249,7 +38249,7 @@
    "budget": 400,
    "experiments": 308,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 24.34,
+   "wall_clock_s": 24.93,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -38522,7 +38522,7 @@
    "budget": 400,
    "experiments": 277,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 20.94,
+   "wall_clock_s": 21.52,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -38799,7 +38799,7 @@
    "budget": 400,
    "experiments": 314,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 22.91,
+   "wall_clock_s": 23.58,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -39060,7 +39060,7 @@
    "budget": 400,
    "experiments": 304,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 7.97,
+   "wall_clock_s": 7.92,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -39327,7 +39327,7 @@
    "budget": 400,
    "experiments": 340,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 10.79,
+   "wall_clock_s": 11.06,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -39602,7 +39602,7 @@
    "budget": 400,
    "experiments": 326,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 9.72,
+   "wall_clock_s": 9.91,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -39882,7 +39882,7 @@
    "budget": 400,
    "experiments": 316,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 9.43,
+   "wall_clock_s": 9.67,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -40161,7 +40161,7 @@
    "budget": 400,
    "experiments": 289,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 19.92,
+   "wall_clock_s": 20.69,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -40434,7 +40434,7 @@
    "budget": 400,
    "experiments": 310,
    "stop_reason": "no experiment scores above epsilon",
-   "wall_clock_s": 20.66,
+   "wall_clock_s": 21.66,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -40709,7 +40709,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 10.01,
+   "wall_clock_s": 10.08,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -40998,7 +40998,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 11.01,
+   "wall_clock_s": 11.04,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -41287,7 +41287,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 13.62,
+   "wall_clock_s": 14.09,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -41576,7 +41576,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 11.03,
+   "wall_clock_s": 11.35,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -41853,7 +41853,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 13.9,
+   "wall_clock_s": 14.35,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -42129,7 +42129,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 10.78,
+   "wall_clock_s": 11.12,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -42417,7 +42417,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 10.56,
+   "wall_clock_s": 10.9,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -42707,7 +42707,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 9.24,
+   "wall_clock_s": 9.55,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -43007,7 +43007,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 10.42,
+   "wall_clock_s": 10.68,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [
@@ -43293,7 +43293,7 @@
    "budget": 400,
    "experiments": 400,
    "stop_reason": "experiment budget exhausted",
-   "wall_clock_s": 14.09,
+   "wall_clock_s": 14.4,
    "llm_tokens": 0,
    "llm_cost_usd": 0,
    "verdicts": [

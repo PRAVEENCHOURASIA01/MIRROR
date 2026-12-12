@@ -268,9 +268,9 @@ More detail on each, written as interview-style Q&A:
 
 - **Two synthetic targets, three real servers.** The rule families were designed around
   the synthetic targets. On OpenFisca, OPA and Prism (`examples/`) validation rules
-  mostly came out right (on Prism, every schema constraint) and computations did not:
-  formulas beyond two fields, marginal scales, and error bodies that list every
-  violation.
+  mostly came out right (on Prism, every schema constraint, and 500/500 on an
+  independent held-out set) and computations did not: formulas beyond two fields and
+  marginal scales.
 - **Coupons and other pattern-shaped values** are out of reach of the generic vocabulary.
   This is why pricing stops at 61%.
 - **Interactions** not modelled as a behavior are invisible. Behaviors are investigated

@@ -15,7 +15,7 @@ Every JSON value has exactly one kind, so "which types does a field accept?" is 
 ## Evaluation phases
 1. Non-object body → `non_object_error`. Invalid JSON (`evaluate_raw`) → `invalid_json_error`.
 2. `Default` fills absent fields (and null ones if `applies_to_null`).
-3. Validation. Per field, checks run in the order **required → type → range → lookup-unknown**, and the first failure is that field's error. `Precedence` orders fields; unlisted fields come after, in order of first appearance.
+3. Validation. Per field, checks run in the order **required → type → range → lookup-unknown**, and the first failure is that field's error. `Precedence` orders fields; unlisted fields come after, in order of first appearance. With `combine="concat"` every failing check of every field reports, and the response is the first error's body with the list at `list_path` replaced by all their lists concatenated (in field order, or sorted with `sort_items`; missing-field errors first with `required_first`). A string that fails its type check is then not also range-checked. Errors that do not share a status and that list fall back to the first one.
 4. Computation. Inputs become variables, with numbers as `Decimal`. A numeric string is coerced only if the field's `TypeConstraint` accepts `numeric_string` *and* a numeric kind. Then non-validation rules run **in list order**. A `Threshold` error branch halts with that error.
 5. `response.body` is rendered. A string that is exactly `${name}` becomes the raw value, keeping its type; other occurrences are substituted as text.
 

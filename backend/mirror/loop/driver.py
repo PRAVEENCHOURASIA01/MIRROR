@@ -24,13 +24,14 @@ from typing import Any
 
 from mirror.behaviors.model import Behavior, behaviors_for
 from mirror.client import Exchange, RequestSpec
+from mirror.errors import EvaluationError
 from mirror.experiment.scoring import Scored, Scorer
 from mirror.hypotheses.context import DiscoveryContext, ObsView
 from mirror.hypotheses.core import ACCEPT, Delta, Verdict, match
 from mirror.hypotheses.families.base import Candidate, Family, Hyp, make_hyp
 from mirror.hypotheses.families.computation import output_of
 from mirror.hypotheses.families.relational import PrecedenceFamily
-from mirror.hypotheses.knowledge import COMPUTATION, update_knowledge
+from mirror.hypotheses.knowledge import COMPUTATION, VALIDATION, confirmed_rule, update_knowledge
 from mirror.hypotheses.lifecycle import (
     BehaviorState,
     absorb,
@@ -44,7 +45,7 @@ from mirror.jsonutil import JSON
 from mirror.logging import get_logger
 from mirror.loop.executor import ExperimentExecutor
 from mirror.reasoning.base import ReasoningProvider, RejectedProposal
-from mirror.rules import NoConstraint, rule_to_json
+from mirror.rules import EndpointRules, NoConstraint, ResponseTemplate, evaluate, rule_to_json
 from mirror.storage import Repository
 from mirror.storage.models import Hypothesis
 from mirror.strategies.base import NullScorer, Selector
@@ -166,9 +167,42 @@ class Discovery:
             claimed = {
                 h.sig for s in computing if s.status == "confirmed" for h in s.survivors() if h.sig
             }
+            combined = self._validation_combinations()
             for sig in sorted(self.ctx.signatures):
-                if sig not in self.ctx.validation_sigs and sig not in claimed:
+                if sig not in self.ctx.validation_sigs and sig not in claimed | combined:
                     self._add_behavior(Behavior(ep, "threshold", sig))
+
+    def _validation_combinations(self) -> set[str]:
+        """Signatures that only ever answered requests the confirmed validation rules
+        already reject: several invalid fields reported together, not a business rule
+        on a computed value. Precedence models them; a threshold never could."""
+        ep = self.endpoint.endpoint_id
+        rules = [
+            r
+            for f in self.endpoint.request_fields
+            for fam in VALIDATION
+            if (r := confirmed_rule(self.states.get(f"{ep}::{fam}::{f.name}"))) is not None
+            and r.kind != "none"
+        ]
+        if not rules:
+            return set()
+        probe = EndpointRules(
+            method=self.endpoint.method,
+            path=self.endpoint.path,
+            rules=tuple(rules),
+            response=ResponseTemplate(body={}),
+        )
+        verdicts: dict[str, bool] = {}
+        for obs in self.ctx.observations:
+            if not obs.abstract.startswith("reject:"):
+                continue
+            sig = obs.abstract.split(":", 1)[1]
+            try:
+                invalid = evaluate(probe, obs.delta.apply(self.ctx.baseline)).status >= 400
+            except EvaluationError:
+                invalid = False
+            verdicts[sig] = verdicts.get(sig, True) and invalid
+        return {sig for sig, invalid in verdicts.items() if invalid}
 
     def _add_behavior(self, behavior: Behavior) -> None:
         if behavior.key not in self.states:
@@ -263,6 +297,17 @@ class Discovery:
         )
         return len(admitted)
 
+    def _absent(self) -> dict[str, str]:
+        """Confirmed required fields -> the signature of leaving each one out."""
+        out: dict[str, str] = {}
+        for f in self.endpoint.request_fields:
+            st = self.states.get(f"{self.endpoint.endpoint_id}::required::{f.name}")
+            if st is not None and st.status == "confirmed":
+                sig = st.hyps[st.confirmed_id or ""].sig
+                if sig is not None:
+                    out[f.name] = sig
+        return out
+
     def _witnesses(self) -> dict[str, tuple[Any, str]]:
         out: dict[str, tuple[Any, str]] = {}
         for f in self.endpoint.request_fields:
@@ -314,9 +359,9 @@ class Discovery:
         prec_state = self.states[f"{self.endpoint.endpoint_id}::precedence::*"]
         family = prec_state.family
         assert isinstance(family, PrecedenceFamily)
-        witnesses = self._witnesses()
-        if set(witnesses) != set(family.witnesses):
-            family.set_witnesses(witnesses)
+        witnesses, absent = self._witnesses(), self._absent()
+        if set(witnesses) != set(family.witnesses) or absent != family.absent:
+            family.set_witnesses(witnesses, absent)
             prec_state.hyps.clear()
             prec_state.touch()
             self._evidence_seen.pop(prec_state.behavior.key, None)

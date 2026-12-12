@@ -94,7 +94,7 @@ target.
 | output `allow` | confirmed `true` on accepted requests | correct |
 | output `plan` | confirmed: echoes the plan field | correct |
 | output `coverage` | confirmed `max(age, coverage)` | **equal on every valid input** (coverage ≥ 10000 > 75 ≥ age), but not the rule; the simplest candidate, `coverage`, was the right one |
-| precedence | inferred order age, coverage, plan, smoker | **wrong model**: OPA reports all failed checks sorted by message, not the first one |
+| precedence | inferred order age, coverage, plan, smoker | **wrong model**: OPA reports all failed checks sorted by message, not the first one (fixed: see run 3) |
 | output `reasons` | unresolved | a list of every failure is not in the hypothesis families |
 | premium | unresolved | a product of four factors is outside the formula library (pairs of fields only) |
 | thresholds | 6 unresolved signatures | not analysed |
@@ -127,3 +127,19 @@ premium vs coverage looks piecewise-linear ...: [10000..10000.01] slope 0;
   outside its hypothesis families, and it says so rather than guessing.
 - The first run shows a silent failure mode: an API that answers 200 to everything gives
   confident and useless confirmations. `doctor` now detects it before a run.
+
+## Run 3: after MIRROR learned "every violation in one list"
+
+The precedence family now also proposes that the endpoint reports every failing check,
+concatenating one list in the error body, in field order or sorted (see
+`examples/prism/README.md`). Run `24de05d0…` (denials as 422, budget 500): 355
+experiments, stopped by itself. Spec v8: 14 confirmed, 1 inferred, 12 unresolved.
+
+- **Precedence is now confirmed as `reasons`, concatenated and sorted**: exactly what
+  the policy's `sort(reasons)` does.
+- Validation agreement 14/40 (was 11/40). The accepted cases still miss `premium`, and
+  the type rules are still unresolved, so a request with `plan: {"a": 1}` is accepted by
+  the replica and denied by OPA.
+- 4 threshold signatures remain unresolved (was 6). Signatures are only set aside as
+  combinations when the confirmed validation rules reject the request, and here the type
+  rules are not confirmed.

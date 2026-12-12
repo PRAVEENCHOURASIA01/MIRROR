@@ -295,3 +295,21 @@ def test_numeric_families_survive_an_accepted_missing_field() -> None:
         confirmation(state, ctx, fam.candidates(ctx, b))
     hi = _range_state(ctx, "range_max")
     assert hi.survivors(), "the accepted missing field must not refute every max bound"
+
+
+def test_precedence_proposes_list_models_only_when_errors_carry_a_list() -> None:
+    from mirror.hypotheses.families.base import BehaviorSummary
+    from mirror.hypotheses.families.relational import PrecedenceFamily
+
+    def summary(paths: list[list[str]]) -> BehaviorSummary:
+        facts = {"fields": ["a", "b"], "list_paths": paths}
+        return BehaviorSummary("ep::precedence::*", "precedence", None, (), {}, facts)
+
+    family = PrecedenceFamily()
+    plain = family.propose(summary([]))
+    assert {r.combine for r in plain} == {"first"} and len(plain) == 2
+    listed = family.propose(summary([["validation"]]))
+    concat = [r for r in listed if r.combine == "concat"]
+    # 2 orders x required-first or not, plus one sorted model
+    assert len(concat) == 5 and all(r.list_path == ("validation",) for r in concat)
+    assert sum(r.sort_items for r in concat) == 1

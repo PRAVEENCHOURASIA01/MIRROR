@@ -72,7 +72,7 @@ epsilon"). Spec v9: 20 confirmed, 1 inferred, 14 unresolved. **Validation agreem
 | quote_id, currency | confirmed constants `Q-1001`, `EUR` | correct |
 | smoker default | unresolved | see "MIRROR gaps" (3) |
 | premium | unresolved | see "MIRROR gaps" (1); fixed, see "Run 2" |
-| precedence | inferred order age, coverage, plan, smoker, term_years | right order, wrong model: Prism reports every violation, not the first |
+| precedence | inferred order age, coverage, plan, smoker, term_years | right order, wrong model: Prism reports every violation, not the first (fixed: see run 3) |
 | 10 threshold behaviors | unresolved | each is a pair of type errors on two fields, identified by signature: accumulated validation errors, not thresholds |
 
 **Every constraint in the schema was recovered exactly.** That includes the integer
@@ -96,7 +96,7 @@ whether that is the reason was not checked.
    proposes constants only for non-numeric values, and the `formula` library for numbers
    has fields and pairs of fields, but no constant. So the replica omits `premium` from
    every successful answer.
-2. **Error bodies that list every violation.** MIRROR's error model is "the first failing
+2. **Error bodies that list every violation (fixed after run 2).** MIRROR's error model is "the first failing
    check wins" (precedence). Prism, like OPA's `reasons`, reports all of them. The
    combinations also show up as unexplained error signatures, which MIRROR then treats
    as possible business thresholds.
@@ -123,3 +123,46 @@ remaining mismatches are all multi-violation rejections (gap 2).
 The fix left the acceptance demo unchanged: calculator 500/500 and pricing 305/500
 held-out, in the same 280 and 354 experiments as before.
 
+## Run 3: after fixing gap 2
+
+Three changes, each found by comparing this run's mismatches with Prism's answers:
+
+- **The rule language:** `Precedence` gained `combine="concat"`. Every failing check of
+  every field reports its error, and the list at `list_path` (here `validation`) is the
+  concatenation, in field order or sorted (`sort_items`), optionally with missing-field
+  errors first (`required_first`). A string that fails its type check is not also
+  range-checked.
+- **Hypotheses:** the precedence family proposes these models for each list path that
+  every witness error carries. Experiments now also pair a missing required field with
+  another field's invalid value, which is what separates "missing first" from field
+  order. Every precedence model now claims whatever error comes back, so a combined error
+  refutes "first wins" instead of being ignored.
+- **Thresholds:** a signature is no longer treated as a possible business threshold when
+  the confirmed validation rules already reject every request that produced it.
+
+Run `9db0cd98…`: 422 experiments, stopped by itself. Spec v9: 22 confirmed, 1
+unresolved (`default::smoker`, gap 3). Precedence is confirmed as concat on
+`validation`, field order, missing fields first. The 10 threshold behaviors are gone.
+**Validation agreement 40/40.**
+
+### Independent held-out
+
+`examples/heldout.py` sends 500 requests to Prism and to the spec's rules and compares
+status and body exactly. The requests are generated from the answer key with a fixed
+seed (each field valid, a boundary, invalid, or absent), not from anything MIRROR chose:
+
+```bash
+make mirror ARGS="--db demo_output/prism.db spec <run-id> --out /tmp/prism_spec.json"
+```
+
+```bash
+PYTHONPATH=backend:. uv run python examples/heldout.py insurance --url http://127.0.0.1:4010 --spec /tmp/prism_spec.json
+```
+
+| spec | held-out agreement (seed 0) |
+|---|---|
+| run 2 (constants fixed, first-error model) | 271/500 |
+| run 3 (every violation listed) | **500/500** |
+
+That is complete agreement on this test set only. It is not a claim that the replica
+matches Prism on every input.

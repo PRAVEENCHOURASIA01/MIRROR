@@ -176,16 +176,31 @@ class Default(_Model):
 
 
 class Precedence(_Model):
-    """Which field's validation error wins when several fail. Unlisted fields come
-    after listed ones, in order of first appearance in the rule set."""
+    """What the endpoint reports when several fields fail validation.
+
+    ``combine="first"``: the error of the first failing field in ``order`` wins.
+    ``combine="concat"``: every failing check (of every field) reports its own error,
+    and the response is the first one's body with the list at ``list_path`` replaced by the
+    concatenation of each error's list at that path, in ``order`` (or sorted by canonical
+    JSON when ``sort_items``). APIs that list every violation (OpenAPI validators, policy
+    engines) behave this way. A range is checked only on a real number: a value that
+    fails its type check as a string never also fails its range. Unlisted fields come
+    after listed ones, in order of first appearance in the rule set.
+    """
 
     kind: Literal["precedence"] = "precedence"
     order: tuple[str, ...] = Field(min_length=1)
+    combine: Literal["first", "concat"] = "first"
+    list_path: tuple[str, ...] = ()
+    sort_items: bool = False
+    required_first: bool = False  # concat: every missing-field error before the others
 
     @model_validator(mode="after")
     def _unique(self) -> Precedence:
         if len(set(self.order)) != len(self.order):
             raise ValueError("Precedence order has duplicates")
+        if self.combine == "concat" and not self.list_path:
+            raise ValueError("combine='concat' needs a list_path")
         return self
 
 

@@ -344,3 +344,61 @@ def test_literals_are_strict() -> None:
         Lit(value=1)  # type: ignore[arg-type]  # would otherwise coerce to True
     with pytest.raises(RuleValidationError):
         parse_rule({"kind": "formula", "output": "y", "expr": {"kind": "lit", "value": 0}})
+
+
+# ------------------------------------------- precedence: every violation in one list
+
+
+def _err(code: str, field: str) -> ErrorTemplate:
+    return ErrorTemplate(status=422, body={"title": "bad", "errors": [{"code": code, "at": field}]})
+
+
+def _listing(**prec: object) -> EndpointRules:
+    integer = (JsonKind.INTEGER, JsonKind.INTEGRAL_DECIMAL)
+    return EndpointRules(
+        method="POST",
+        path="/q",
+        rules=(
+            RequiredField(field="a", error=_err("required", "a")),
+            TypeConstraint(field="a", accepted=integer, error=_err("type", "a")),
+            NumericRange(field="a", min=Decimal(18), error=_err("min", "a")),
+            RequiredField(field="b", error=_err("required", "b")),
+            TypeConstraint(field="b", accepted=(JsonKind.STRING,), error=_err("type", "b")),
+            Precedence(**{"order": ("a", "b"), **prec}),  # type: ignore[arg-type]
+        ),
+        response=ResponseTemplate(body={"ok": True}),
+    )
+
+
+def _codes(rules: EndpointRules, payload: dict[str, object]) -> list[str]:
+    out = evaluate(rules, payload)
+    assert out.status == 422 and isinstance(out.body, dict) and out.body["title"] == "bad"
+    return [f"{e['code']}:{e['at']}" for e in out.body["errors"]]
+
+
+def test_first_wins_reports_one_error() -> None:
+    assert _codes(_listing(), {"a": "x", "b": 1}) == ["type:a"]
+
+
+def test_concat_lists_every_violation_in_field_order() -> None:
+    rules = _listing(combine="concat", list_path=("errors",))
+    assert _codes(rules, {"a": "x", "b": 1}) == ["type:a", "type:b"]
+    # one field failing two checks: a fractional number below the minimum
+    assert _codes(rules, {"a": Decimal("17.5"), "b": "ok"}) == ["type:a", "min:a"]
+    # a mistyped numeric string is not range-checked as well
+    assert _codes(rules, {"a": "7", "b": "ok"}) == ["type:a"]
+    assert evaluate(rules, {"a": 20, "b": "ok"}).body == {"ok": True}
+
+
+def test_concat_variants_sort_and_put_missing_fields_first() -> None:
+    sort = _listing(combine="concat", list_path=("errors",), sort_items=True)
+    assert _codes(sort, {"a": "x", "b": 1}) == ["type:a", "type:b"]
+    assert _codes(_listing(order=("b", "a"), combine="concat", list_path=("errors",)),
+                  {"a": "x", "b": 1}) == ["type:b", "type:a"]  # fmt: skip
+    first = _listing(combine="concat", list_path=("errors",), required_first=True)
+    assert _codes(first, {"a": "x"}) == ["required:b", "type:a"]
+
+
+def test_concat_needs_a_list_path() -> None:
+    with pytest.raises(ValueError, match="list_path"):
+        Precedence(order=("a",), combine="concat")
